@@ -2,34 +2,35 @@
 
 The landing page's visual system, for anyone changing `src/page.tsx`.
 
-**Direction.** A bright sky over a night-blue page. Every section is a rounded panel (28 px corners) filled with a sky
-gradient and set in navy ink; the dark page shows between them as gutters. The kite, with its dashed flight line, is the
-recurring motif. This grew out of the closing call to action, which was the part of earlier designs that worked.
+**Direction.** The page looks like the console. It uses the console's shadcn theme (neutral greys, Kitebind blue
+`#2450d8`, Geist, 10 px radius), and light or dark follows the system. The sky gradient survives only in the closing call
+to action. The hero shows the console itself, animated.
 
 ## Tokens (`src/index.css`)
 
-| Role | Value | Use |
-| --- | --- | --- |
-| Page | `#0a1128` | behind the panels, nav and footer |
-| Ink / soft ink | `#081030` / navy at 72% | all text on sky panels |
-| `.sky-deep` | `#86aef0 → #5d86e0 → #2450d8` | hero, security, closing |
-| `.sky-dawn` | `#cfe0fc → #9dbdf4` | servers |
-| `.sky-haze` | `#f4f8ff → #dfeafd` | features, templates, pricing |
-| Kite | `#ffc933` | the kite, strings in code |
-| Code cards | ink background, Geist Mono | install and config snippets |
+Copied from `server/web/src/index.css`; keep the two in step. The page adds `--kite: #ffc933` for the kite.
 
-Type: Geist, tight tracking for headings (48 to 72 px), 15 to 18 px body. Geist Mono only inside code.
+## The hero demo (`src/stageshow/`)
+
+An animated console: the cursor deploys Plausible Analytics from a template, and the new app goes from Deploying to
+Running. It is built with the Stageshow kit (MIT, `src/stageshow/kit/LICENSE`).
+- `kitebind-hero.css` maps the console tokens onto the kit's, in light and dark.
+- The demo has a separate 358 px design for phones, below a 720 px host.
+- It plays once when scrolled into view and keeps the result on screen; reduced motion shows that final frame.
+- `REHEARSAL.md` records how it was filmed and checked.
+- The kit's CSS lives in `@layer stageshow`. `src/client.tsx` imports `index.css` before the page so that Tailwind's
+  reset ranks below the kit; keep that order.
+- Its inline style attributes are allowed by `style-src-attr 'unsafe-inline'` in `server.mjs`. Scripts and `<style>`
+  elements stay `'self'` only.
 
 ## Patterns
 
-- **Pills everywhere:** buttons (ink filled, or a 25% ink outline), eyebrows above headings, template names, code tabs.
-- **White cards** on haze panels, **frosted cards** (white at 20 to 25%, blurred) on deep panels.
-- **Dark code cards** with pill tabs, line numbers and a Copy button; comment lines are not copied.
-- **Clouds:** soft blurred white shapes behind deep panels. **Kites** at most two per panel, hidden on phones.
-- Alternate panel tones so neighbouring sections never share one.
+- shadcn-style buttons, badges and cards drawn in `page.tsx`; status badges use the console's tints.
+- Code cards with tabs and a Copy button; comment lines are not copied.
+- Section headings: a blue kicker, then a 30 to 36 px title with tight tracking.
 
 ## Rules
 
-- React only; no HTML files, no inline styles (the site's Content-Security-Policy forbids them).
-- Check 1360 px and 390 px widths: nothing may scroll sideways.
+- React only; no HTML files. Page markup uses classes, not inline styles. Only the stageshow kit sets style attributes.
+- Check 1280 px and 390 px widths: nothing may scroll sideways.
 - Keep every claim true to the product, and link details to `docs/`.

@@ -1,0 +1,177 @@
+/* Kitebind's console look (server/web/src/index.css): shadcn neutral, Kitebind
+   blue, Geist, 10px radius. Light or dark follows the system, as the console
+   and the landing page do. The page is the ground: no plate behind the window,
+   which fades out at its foot. */
+.kb-hero .ss-stage {
+  --g: 24px;
+  --ss-font: "Geist Variable", Geist, system-ui, sans-serif;
+  --ss-canvas: oklch(0.968 0.006 264);
+  --ss-chrome: oklch(0.968 0.006 264);
+  --ss-surface: #ffffff;
+  --ss-raised: #ffffff;
+  --ss-line: oklch(0.922 0 0);
+  --ss-text-strong: oklch(0.145 0 0);
+  --ss-text: oklch(0.42 0 0);
+  --ss-text-faint: oklch(0.556 0 0);
+  --ss-icon: oklch(0.5 0 0);
+  --ss-accent: #2450d8;
+  --ss-accent-soft: rgba(36, 80, 216, 0.1);
+  --ss-success-text: #1a7f4b;
+  --ss-success-soft: rgba(26, 127, 75, 0.1);
+  --ss-success: #1a7f4b;
+  --ss-warning-text: #9a6200;
+  --ss-warning-soft: rgba(229, 160, 0, 0.14);
+  --ss-radius-sm: 6px;
+  --ss-radius-md: 8px;
+  --ss-radius-lg: 10px;
+  --ss-control: 34px;
+  --kb-nav-active: #ffffff;
+  --kb-shadow: 0 0 0 1px rgba(16, 24, 40, 0.06), 0 30px 70px -36px rgba(36, 80, 216, 0.45), 0 18px 36px -24px rgba(16, 24, 40, 0.22);
+  overflow: hidden;
+  background: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  .kb-hero .ss-stage {
+    --ss-canvas: oklch(0.12 0.008 264);
+    --ss-chrome: oklch(0.12 0.008 264);
+    --ss-surface: oklch(0.16 0.004 264);
+    --ss-raised: oklch(0.205 0 0);
+    --ss-line: oklch(1 0 0 / 10%);
+    --ss-line-faint: oklch(1 0 0 / 6%);
+    --ss-text-strong: oklch(0.985 0 0);
+    --ss-text: oklch(0.8 0 0);
+    --ss-text-faint: oklch(0.708 0 0);
+    --ss-icon: oklch(0.708 0 0);
+    --ss-icon-faint: oklch(0.45 0 0);
+    --ss-ink-1: rgba(255, 255, 255, 0.05);
+    --ss-ink-2: rgba(255, 255, 255, 0.07);
+    --ss-ink-3: rgba(255, 255, 255, 0.1);
+    --ss-ink-4: rgba(255, 255, 255, 0.13);
+    --ss-ink-5: rgba(255, 255, 255, 0.2);
+    --ss-fill: #313134;
+    --ss-accent: #4a72f0;
+    --ss-accent-soft: rgba(74, 114, 240, 0.2);
+    --ss-accent-text: #9db3ff;
+    --ss-success-text: #4cc38a;
+    --ss-success-soft: rgba(76, 195, 138, 0.14);
+    --ss-success: #4cc38a;
+    --ss-warning-text: #e5b454;
+    --ss-warning-soft: rgba(229, 180, 84, 0.16);
+    --ss-shadow-float: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 4px 16px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.3);
+    --kb-nav-active: oklch(0.2 0.01 264);
+    --kb-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 70px -30px rgba(74, 114, 240, 0.35), 0 24px 48px -20px rgba(0, 0, 0, 0.6);
+  }
+}
+
+.kb-icon { flex: none; color: var(--ss-icon); }
+
+/* The window fades out over its last third, so the stage never cuts it at an
+   arbitrary line. The mask has room above and beside for the shadow. */
+.kb-mask {
+  position: absolute;
+  inset: 0;
+  padding: 28px var(--g) 0;
+  mask-image: linear-gradient(to bottom, #000 66%, transparent 98%);
+}
+.kb-window {
+  width: 100%;
+  height: 600px;
+  box-shadow: var(--kb-shadow);
+  font-family: var(--ss-font);
+}
+.kb-hero .ss-stage[data-layout="compact"] .kb-mask { padding: 16px 0 0 16px; }
+.kb-hero .ss-stage[data-layout="compact"] .kb-window { width: 420px; height: 400px; }
+/* The page keeps to the phone column; only empty surface runs off the right */
+.kb-hero .ss-stage[data-layout="compact"] .kb-page { width: 342px; }
+
+/* ---- Sidebar ---- */
+.kb-window .ss-window__side { border-right: 0; background: var(--ss-canvas); }
+.kb-side { display: flex; flex-direction: column; gap: 18px; padding: 6px 10px 0; }
+.kb-brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px; }
+.kb-brand__tile {
+  display: grid; place-items: center; flex: none;
+  width: 30px; height: 30px; border-radius: 8px; background: var(--ss-accent);
+}
+.kb-brand__words { display: grid; gap: 2px; line-height: 1.15; }
+.kb-brand__name { font-size: 13.5px; font-weight: 600; color: var(--ss-text-strong); }
+.kb-brand__sub { font-size: 12px; color: var(--ss-text-faint); }
+.kb-group { display: grid; gap: 2px; }
+.kb-section { height: 24px; display: flex; align-items: center; padding: 0 8px; }
+.kb-nav { display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 8px; border-radius: 7px; }
+.kb-nav[data-active] {
+  background: var(--kb-nav-active);
+  box-shadow: 0 0 0 1px var(--ss-line), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.kb-nav[data-active] .kb-icon { color: var(--ss-text-strong); }
+.kb-nav__label { font-size: 13.5px; font-weight: 500; color: var(--ss-text-strong); }
+
+/* The content is an inset panel inside the frame, as in the console */
+.kb-window[data-kind="sidebar"] .ss-window__main {
+  margin: 8px 8px 0 0;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 0 0 1px var(--ss-line), 0 1px 2px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  background: var(--ss-surface);
+}
+.kb-window:not([data-kind="sidebar"]) .ss-window__body { background: var(--ss-surface); }
+.kb-body { background: var(--ss-surface); }
+
+/* ---- Page ---- */
+.kb-page { position: relative; display: flex; flex-direction: column; height: 100%; }
+.kb-bar { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+.kb-window .ss-window__bar { border-bottom: 1px solid var(--ss-line); background: var(--ss-surface); }
+.kb-bar__rule { width: 1px; height: 16px; margin: 0 4px; background: var(--ss-line); }
+.kb-crumb { color: var(--ss-text-faint); }
+.kb-crumb--here { color: var(--ss-text-strong); }
+.kb-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 24px 24px 18px; }
+.kb-head__words { display: grid; gap: 10px; }
+.kb-title { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 30px; display: block; color: var(--ss-text-strong); }
+.kb-sub { display: flex; align-items: center; gap: 4px; height: 18px; overflow: hidden; font-size: 13.5px; line-height: 18px; color: var(--ss-text-faint); }
+.kb-sub__n { color: var(--ss-text-strong); font-weight: 500; }
+
+.kb-table {
+  margin: 0 24px;
+  border: 1px solid var(--ss-line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.kb-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.7fr) minmax(0, 1.3fr) 112px;
+  align-items: center;
+  height: 50px;
+  padding: 0 16px;
+  border-top: 1px solid var(--ss-line);
+  font-size: 13.5px;
+}
+.kb-row--head { height: 40px; border-top: 0; background: color-mix(in oklab, var(--ss-canvas) 60%, transparent); }
+.kb-row--new { background: color-mix(in oklab, var(--ss-accent) 4%, transparent); }
+.kb-hero .ss-stage[data-layout="compact"] .kb-row { grid-template-columns: minmax(0, 1fr) 112px; }
+.kb-cell { display: flex; align-items: center; min-width: 0; }
+.kb-app { font-weight: 500; color: var(--ss-text-strong); }
+.kb-server { color: var(--ss-text); }
+.kb-domain { color: var(--ss-text); }
+.kb-domain--new { opacity: 0; transition: opacity 450ms ease; }
+.kb-domain--new[data-show] { opacity: 1; }
+.kb-rest { position: absolute; left: 56%; top: 62%; width: 1px; height: 1px; }
+
+.kb-hero .ss-stage[data-layout="compact"] .kb-head { padding: 20px 16px 14px; }
+.kb-hero .ss-stage[data-layout="compact"] .kb-table { margin: 0 16px; }
+
+/* ---- Template picker ---- */
+.kb-pop {
+  position: absolute;
+  padding: 6px;
+  border-radius: 12px;
+  --ss-popover-bg: var(--ss-raised);
+  font-family: var(--ss-font);
+}
+.kb-pop__field { margin-bottom: 4px; }
+.kb-pop__list { display: grid; }
+.kb-pop__item { display: flex; align-items: center; gap: 9px; height: 34px; padding: 0 10px; border-radius: 7px; font-size: 13.5px; }
+.kb-pop__item[data-active] { background: var(--ss-accent-soft); }
+.kb-pop__item[data-active] .kb-icon { color: var(--ss-accent); }
+.kb-pop__label { flex: 1; color: var(--ss-text-strong); }
+
+.kb-busy { padding-left: 8px; }
+.kb-table .kb-row { will-change: transform; }

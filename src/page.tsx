@@ -1,8 +1,9 @@
+import { KitebindHero } from "./stageshow/KitebindHero";
 import { useState } from "react";
 import {
-  ArrowRightIcon, ArrowUpRightIcon, BotIcon, BoxesIcon, CheckIcon, CloudIcon, CopyIcon, EyeIcon, GlobeIcon, KeyRoundIcon,
-  LayoutDashboardIcon, LayoutTemplateIcon, ListChecksIcon, LockIcon, type LucideIcon, PanelLeftIcon, RadioTowerIcon,
-  ServerIcon, ShieldCheckIcon, TrashIcon, UsersIcon,
+  ArrowRightIcon, ArrowUpRightIcon, BoxesIcon, CheckIcon, CopyIcon, EyeIcon, GlobeIcon, KeyRoundIcon,
+  ListChecksIcon, LockIcon, type LucideIcon, RadioTowerIcon,
+  ServerIcon, ShieldCheckIcon, TrashIcon,
 } from "lucide-react";
 
 const GITHUB = "https://github.com/Kitebind";
@@ -201,100 +202,13 @@ function Hero() {
             <Button href={DOCS} variant="outline" size="lg">Read the docs<ArrowUpRightIcon /></Button>
           </div>
         </div>
-        <ConsolePreview />
+        <figure className="mt-12 -mx-4 md:mx-0">
+          <figcaption className="sr-only">The Kitebind console deploying Plausible Analytics from a template: the new app goes from Deploying to Running.</figcaption>
+          <KitebindHero />
+        </figure>
       </div>
     </div>
   );
-}
-
-/** The console's Overview page, drawn with the console's own layout and components. */
-function ConsolePreview() {
-  const nav: [string, [string, LucideIcon][]][] = [
-    ["", [["Overview", LayoutDashboardIcon]]],
-    ["Docker", [["Apps", BoxesIcon], ["Servers", ServerIcon], ["Templates", LayoutTemplateIcon]]],
-    ["Protection", [["Firewall", ShieldCheckIcon], ["Rules", ListChecksIcon], ["Bot check", BotIcon]]],
-    ["Traffic", [["Sites", GlobeIcon], ["Agents", RadioTowerIcon], ["Domains", CloudIcon]]],
-    ["Workspace", [["Team", UsersIcon]]],
-  ];
-  const facts: [string, string, string, number[]][] = [
-    ["Apps", "6", "6 running", [2, 3, 3, 4, 5, 5, 6]], ["Servers", "3", "of 3 connected", []],
-    ["Sites", "4", "Behind the firewall", []], ["Bot checks", "2", "Active", []],
-  ];
-  const apps: [string, string, Tone, string][] = [
-    ["plausible", "edge-1 · analytics.example.com", "go", "Running"],
-    ["n8n", "edge-1 · flows.example.com", "go", "Running"],
-    ["uptime-kuma", "edge-2 · status.example.com", "go", "Running"],
-    ["immich", "home-lab · photos.example.com", "look", "Deploying"],
-  ];
-  const changes: [string, string][] = [["Deployed immich to home-lab", "you, just now"], ["Added a rule: block a country", "Alex, 12 minutes ago"], ["Connected server edge-2", "you, yesterday"]];
-  return (
-    <figure className="bg-sidebar mt-14 overflow-hidden rounded-2xl border p-2 shadow-[0_30px_80px_-40px_color-mix(in_oklab,var(--primary)_55%,transparent)]">
-      <figcaption className="sr-only">The Kitebind console: an overview of apps, servers and protection.</figcaption>
-      <div className="flex">
-        <div aria-hidden="true" className="hidden w-52 shrink-0 flex-col gap-3 p-2 text-sm md:flex">
-          <div className="flex items-center gap-2 p-1.5">
-            <span className="bg-primary flex size-8 shrink-0 items-center justify-center rounded-lg"><Kite className="h-5" /></span>
-            <span className="grid leading-tight"><span className="font-semibold">Kitebind</span><span className="text-muted-foreground text-xs">Home lab</span></span>
-          </div>
-          {nav.map(([group, links]) => (
-            <div key={group} className="grid gap-0.5">
-              {group && <p className="text-muted-foreground px-2 py-1 text-xs font-medium">{group}</p>}
-              {links.map(([label, Icon]) => (
-                <span key={label} className={cn("flex h-8 items-center gap-2 rounded-md px-2 [&_svg]:size-4", label === "Overview" ? "bg-background ring-border/60 font-medium shadow-xs ring-1" : "text-sidebar-foreground/80")}><Icon />{label}</span>
-              ))}
-            </div>
-          ))}
-        </div>
-        <div className="bg-background min-w-0 flex-1 overflow-hidden rounded-xl shadow-sm ring-1 ring-black/5 dark:ring-white/5">
-          <div aria-hidden="true" className="flex h-12 items-center gap-2 border-b px-4 text-sm">
-            <PanelLeftIcon className="text-muted-foreground size-4" />
-            <span className="bg-border mx-1 h-4 w-px" />
-            <span className="text-muted-foreground">Home lab</span><span className="text-muted-foreground">/</span><span>Overview</span>
-          </div>
-          <div className="grid gap-7 p-4 text-left md:p-7">
-            <div className="grid gap-1.5">
-              <p className="text-2xl leading-tight font-semibold tracking-[-0.02em]">Your apps are running</p>
-              <p className="text-muted-foreground text-sm">6 apps running on 3 servers. Last check-in 20 seconds ago.</p>
-            </div>
-            <dl className="bg-border grid grid-cols-2 gap-px overflow-hidden rounded-xl border lg:grid-cols-4">
-              {facts.map(([k, v, x, trend]) => (
-                <div key={k} className="bg-card grid content-start gap-1 p-4">
-                  <dt className="text-muted-foreground text-[13px]">{k}</dt>
-                  <dd className="flex items-end justify-between gap-3">
-                    <span className="grid"><span className="text-2xl leading-tight font-semibold tracking-tight tabular-nums">{v}</span><span className="text-muted-foreground text-xs">{x}</span></span>
-                    {trend.length > 0 && <Spark values={trend} />}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_18rem]">
-              <div className="grid gap-4">
-                <p className="text-[15px] font-semibold tracking-tight">Your apps</p>
-                <ul className="grid gap-3 text-sm">
-                  {apps.map(([name, where, tone, label]) => (
-                    <li key={name} className="flex items-center justify-between gap-3">
-                      <span className="grid min-w-0"><span className="truncate font-medium">{name}</span><span className="text-muted-foreground truncate text-[13px]">{where}</span></span>
-                      <State tone={tone}>{label}</State>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="bg-muted/60 grid gap-4 rounded-xl p-5 max-xl:hidden">
-                <p className="text-[15px] font-semibold tracking-tight">Recent changes</p>
-                <ul className="grid gap-3 text-sm">{changes.map(([t, who]) => <li key={t}>{t}<span className="text-muted-foreground block text-[13px]">{who}</span></li>)}</ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </figure>
-  );
-}
-
-function Spark({ values }: { values: number[] }) {
-  const top = Math.max(...values, 1), step = 72 / Math.max(1, values.length - 1);
-  const pts = values.map((v, i) => `${(i * step).toFixed(1)},${(26 - (v / top) * 24).toFixed(1)}`).join(" ");
-  return <svg aria-hidden="true" viewBox="0 0 72 28" className="mb-1 h-7 w-[72px] shrink-0 overflow-visible max-sm:hidden"><polyline points={`0,28 ${pts} 72,28`} className="fill-chart-1/12" /><polyline points={pts} fill="none" className="stroke-chart-1" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" /></svg>;
 }
 
 function Install() {
