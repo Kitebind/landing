@@ -1,4 +1,4 @@
-/** The HTML document around the rendered page. Used by the build and the dev server. */
+/** The HTML document around the rendered page. Used by server.mjs and the dev server. */
 export const SITE = {
   title: "Kitebind: the Docker manager for your own servers",
   description:

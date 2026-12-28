@@ -3,8 +3,8 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { document } from "./src/document";
 
-// One React page, no HTML files: the build renders src/page.tsx to dist/index.html (scripts/prerender.mjs),
-// and the dev server sends the same document for "/".
+// One React page, no HTML files: server.mjs renders src/page.tsx on every request in production, and the dev
+// server sends the same document for "/".
 function devDocument(): Plugin {
   return {
     name: "dev-document",
@@ -22,5 +22,5 @@ function devDocument(): Plugin {
 export default defineConfig({
   appType: "mpa",
   plugins: [react(), tailwindcss(), devDocument()],
-  build: { outDir: "dist", emptyOutDir: true, manifest: true, rollupOptions: { input: "src/client.tsx" } },
+  build: { outDir: "dist/client", emptyOutDir: true, manifest: true, rollupOptions: { input: "src/client.tsx" } },
 });
