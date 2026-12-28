@@ -22,7 +22,7 @@ React 19, Tailwind CSS 4 and the Geist font, with the console's colours. Dark mo
 ## Deploy on Render
 
 `render.yaml` is a [Render blueprint](https://render.com/docs/blueprint-spec) for a Node.js web service: in Render,
-choose **New → Blueprint** and pick this repository. It builds with `npm ci && npm run build`, starts with `npm start`
+choose **New → Blueprint** and pick this repository. It builds with `npm ci --include=dev && npm run build`, starts with `npm start`
 and checks `/healthz`. The server sets the security headers (including a strict Content-Security-Policy), gzips text
 and caches `/assets/` for a year. Add your domain under the site's **Settings → Custom Domains**.
 
