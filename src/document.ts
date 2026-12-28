@@ -16,7 +16,7 @@ export function document({ head, body, scripts }: { head: string; body: string; 
 <meta property="og:title" content="${SITE.title}">
 <meta property="og:description" content="${SITE.description}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#2450d8">
+<meta name="theme-color" content="#0a1128">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${head}
 </head>
