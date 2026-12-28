@@ -1,0 +1,86 @@
+# Apps and templates
+
+An **app** is a Docker Compose project that kite runs on one of your servers. You create apps from a template, from
+your own compose file, or from a Dokploy import string, and change them in the console at any time.
+
+## Deploy from a template
+
+1. Open **Templates** and search the catalog (850+ apps: databases, analytics, automation, media, developer tools…).
+2. Choose **Deploy**, then the server it should run on.
+3. Check what the template generated: passwords, keys, a domain, and the files it mounts. Change anything you like.
+4. Choose **Deploy**. The app opens under **Apps**, and its status changes to **Running** once the agent has pulled the
+   images and started it, usually within a minute.
+
+Templates come from the open catalog at [templates.dokploy.com](https://templates.dokploy.com). Kitebind reads
+Dokploy's format, so every template there works unchanged.
+
+## Your own compose file
+
+Under **Templates → Compose file**, paste a `docker-compose.yml`. Leave `ports:` out for services you want to reach
+through a domain: kite publishes them itself, on localhost only (see [Domains and HTTPS](domains.md)).
+
+Optionally add a `template.toml` to generate secrets and domains, in Dokploy's format:
+
+```toml
+[variables]
+main_domain = "${domain}"
+db_password = "${password:32}"
+
+[[config.domains]]
+serviceName = "web"
+port = 3000
+host = "${main_domain}"
+
+[config.env]
+DATABASE_PASSWORD = "${db_password}"
+
+[[config.mounts]]
+filePath = "/config/app.conf"
+content = "password=${db_password}"
+```
+
+| Helper | Gives |
+| --- | --- |
+| `${domain}` | A name under sslip.io for the server's IP, which works at once |
+| `${password}`, `${password:32}` | Random letters and digits (16 by default) |
+| `${base64:32}` | Random bytes, base64-encoded |
+| `${hash}`, `${hash:16}` | Random hex characters (8 by default) |
+| `${uuid}`, `${randomPort}`, `${email}`, `${username}` | What the name says |
+| `${timestamp}`, `${timestampms}`, `${timestamps}` | The current time (or `:2030-01-01` for another date) |
+| `${jwt:secret_var:payload_var}` | A JWT signed with another variable, e.g. Supabase's keys |
+
+Variables can use other variables. Anything else in `${…}` is left for Docker Compose to fill from `.env`.
+
+Mounted files live in the app's `files/` folder; refer to them from the compose file as `../files/<path>`.
+
+## Import string
+
+Dokploy's catalog and its pull request previews give each template as a **Base64 configuration**. Paste it under
+**Templates → Import string**.
+
+## Change an app
+
+Open an app under **Apps**. Its tabs show the status of each service, its domains, environment, compose file and
+files. **Save and redeploy** applies changes. Other actions:
+
+- **Logs**: the latest output of every service.
+- **Restart**, **Stop**, **Start**.
+- **Pull and redeploy**: fetch newer images and recreate the containers.
+- **Delete**: stops and removes the containers. **Delete with data** also removes the app's volumes, and can't be undone.
+
+Only owners and admins of a workspace change apps. Members see them, but not their environment, compose file or files,
+which often hold passwords.
+
+## On the server
+
+Each app is a Compose project named `kb-<app>` in `/var/lib/kitebind/apps/<app>/`:
+
+```
+code/docker-compose.yml          the compose file
+code/.env                        the environment
+code/docker-compose.kitebind.json  added by kite: publishes routed services on 127.0.0.1
+files/                           mounted files
+```
+
+You can inspect it with the usual tools (`docker compose -p kb-<app> ps`). Change apps through the console: kite
+rewrites these files on the next change.
