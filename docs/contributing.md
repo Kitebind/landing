@@ -8,7 +8,8 @@ than merged once its change is in.
   console.
 - **Pull requests:** keep them focused, add a test for new behaviour, and run the tests of the part you changed
   (`cargo test` for the agent and installer, `npm test` or the suites in `test/` for the server).
-- **Templates:** Kitebind uses Dokploy's catalog; contribute templates to
-  [Dokploy/templates](https://github.com/Dokploy/templates) and they show up here too.
+- **Templates:** open a pull request on [Kitebind/templates](https://github.com/Kitebind/templates): add
+  `blueprints/<id>/` with a `docker-compose.yml`, a `template.toml` and a `meta.json`. Templates added to
+  [Dokploy/templates](https://github.com/Dokploy/templates) reach Kitebind too, within a day.
 
 By contributing you agree that your contribution is licensed under the Kitebind License 1.0.

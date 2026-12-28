@@ -2,71 +2,126 @@
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
 
-/* Kitebind's landing page: dark navy built from the brand blue (#2450d8), kite yellow for highlights.
-   Thin borders, square-ish corners, monospace for labels and code. */
+/* The landing page uses the console's own theme (server/web/src/index.css): shadcn neutral with Kitebind blue,
+   light or dark following the system. Keep the two in step. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
 :root {
-  color-scheme: dark;
-  --background: #0a1128;
-  --card: #0e1834;
-  --card-strong: #122044;
-  --border: rgb(150 172 255 / 14%);
-  --border-strong: rgb(150 172 255 / 28%);
-  --foreground: #eef2ff;
-  --muted-foreground: #98a4c7;
-  --primary: #7d9bff;
-  --primary-foreground: #081030;
-  --brand: #2450d8;
+  color-scheme: light dark;
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: #2450d8;
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: #2450d8;
+  --chart-1: #5b7ff2;
+  --chart-2: #c62f2f;
+  --sidebar: oklch(0.968 0.006 264);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: #2450d8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: oklch(0.93 0.01 264);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.9 0.008 264);
+  --sidebar-ring: #2450d8;
+  --success: #1a7f4b;
+  --warning: #9a6200;
   --kite: #ffc933;
-  --success: #4cc38a;
-  --code-key: #c9d3ef;
-  --code-comment: #66739a;
-  /* The sky: light panels with navy ink, as in the closing call to action. */
-  --ink: #081030;
-  --ink-soft: rgb(13 26 69 / 72%);
-  --sky-50: #f2f7ff;
-  --sky-100: #dfeafd;
-  --sky-200: #bcd3fa;
-  --sky-300: #86aef0;
-  --sky-400: #5d86e0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.16 0.004 264);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.19 0.005 264);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: #4a72f0;
+    --primary-foreground: #ffffff;
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: #7d9bff;
+    --chart-1: #4a72f0;
+    --chart-2: #e5534b;
+    --sidebar: oklch(0.12 0.008 264);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: #4a72f0;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: oklch(0.2 0.01 264);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: #7d9bff;
+    --success: #4cc38a;
+    --warning: #e5b454;
+  }
 }
 
 @theme inline {
   --font-sans: "Geist Variable", system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
   --color-background: var(--background);
-  --color-card: var(--card);
-  --color-card-strong: var(--card-strong);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
   --color-foreground: var(--foreground);
-  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-brand: var(--brand);
-  --color-kite: var(--kite);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
   --color-success: var(--success);
-  --color-code-key: var(--code-key);
-  --color-code-comment: var(--code-comment);
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-sky-50: var(--sky-50);
-  --color-sky-100: var(--sky-100);
-  --color-sky-200: var(--sky-200);
-  --color-sky-300: var(--sky-300);
-  --color-sky-400: var(--sky-400);
+  --color-warning: var(--warning);
+  --color-kite: var(--kite);
 }
 
 @layer base {
-  * { @apply border-border; }
+  * { @apply border-border outline-ring/50; }
   html { scroll-behavior: smooth; }
   body { @apply bg-background text-foreground font-sans antialiased; }
-  ::selection { background: rgb(125 155 255 / 30%); }
-  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-ring; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
 }
 
-@layer utilities {
-  /* Sky gradients: deep (hero, closing), dawn (lighter panels) and haze (cards). */
-  .sky-deep { background-image: linear-gradient(180deg, #86aef0 0%, #5d86e0 55%, #2450d8 100%); }
-  .sky-dawn { background-image: linear-gradient(180deg, #cfe0fc 0%, #9dbdf4 100%); }
-  .sky-haze { background-image: linear-gradient(180deg, #f4f8ff 0%, #dfeafd 100%); }
-}
+@keyframes kite-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }

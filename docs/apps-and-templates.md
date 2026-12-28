@@ -11,8 +11,9 @@ your own compose file, or from a Dokploy import string, and change them in the c
 4. Choose **Deploy**. The app opens under **Apps**, and its status changes to **Running** once the agent has pulled the
    images and started it, usually within a minute.
 
-Templates come from the open catalog at [templates.dokploy.com](https://templates.dokploy.com). Kitebind reads
-Dokploy's format, so every template there works unchanged.
+Templates come from Kitebind's own catalog, [Kitebind/templates](https://github.com/Kitebind/templates). It started as a
+fork of Dokploy's open catalog, keeps its format and picks up new templates from it every day. To use your own copy,
+set `KITEBIND_TEMPLATES_URL` on the console to a URL that serves `meta.json` and `blueprints/<id>/`.
 
 ## Your own compose file
 
