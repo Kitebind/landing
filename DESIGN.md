@@ -2,37 +2,31 @@
 
 The landing page's visual system, for anyone changing `src/page.tsx`.
 
-**Direction.** Dark, technical and calm: a blueprint for your servers. Developer-infrastructure pages that work well
-show what the product is (a diagram), how to install it (a command with a copy button) and proof, in that order, before
-any marketing. This page follows that order.
+**Direction.** A bright sky over a night-blue page. Every section is a rounded panel (28 px corners) filled with a sky
+gradient and set in navy ink; the dark page shows between them as gutters. The kite, with its dashed flight line, is the
+recurring motif. This grew out of the closing call to action, which was the part of earlier designs that worked.
 
 ## Tokens (`src/index.css`)
 
 | Role | Value | Use |
 | --- | --- | --- |
-| Background | `#0a1128` | page |
-| Card / strong card | `#0e1834` / `#122044` | panels, code blocks |
-| Border / strong border | brand blue at 14% / 28% | hairlines, panels and outlined buttons |
-| Text / muted text | `#eef2ff` / `#98a4c7` | |
-| Primary | `#7d9bff` on `#081030` | buttons, links, code keywords, check marks |
-| Brand | `#2450d8` | logo tile, closing panel |
-| Kite | `#ffc933` | strings and numbers in code, small highlights; never body text |
-| Success | `#4cc38a` | online and running states, template helpers |
+| Page | `#0a1128` | behind the panels, nav and footer |
+| Ink / soft ink | `#081030` / navy at 72% | all text on sky panels |
+| `.sky-deep` | `#86aef0 → #5d86e0 → #2450d8` | hero, security, closing |
+| `.sky-dawn` | `#cfe0fc → #9dbdf4` | servers |
+| `.sky-haze` | `#f4f8ff → #dfeafd` | features, templates, pricing |
+| Kite | `#ffc933` | the kite, strings in code |
+| Code cards | ink background, Geist Mono | install and config snippets |
 
-Type: Geist for headings and body, Geist Mono for labels, navigation details, code and the diagram. Headings are
-tight (`tracking-tight`), 36 to 60 px; body text is 15 to 18 px.
+Type: Geist, tight tracking for headings (48 to 72 px), 15 to 18 px body. Geist Mono only inside code.
 
 ## Patterns
 
-- **Labels** above sections are monospace and numbered: `01 · Apps`. Section intros may open with `//` comment lines.
-- **Corners** are almost square (4 px) for buttons and code tabs, so the page reads like a terminal. The closing panel
-  is the one rounded, colourful surface: a sky gradient with the kite.
-- **Grids of bordered cells** (templates, security points): borders on the cell edges, no gaps, no shadows.
-- **Feature rows** alternate text and a panel (code with tabs, or a drawing of the console) and are separated by a
-  hairline.
-- **Code panels** have tabs, line numbers and a `copy` button; comment lines are not copied.
-- **No shadows or glows** except the faint blue light behind the hero. The blueprint grid (`.blueprint`) sits behind
-  the diagram only.
+- **Pills everywhere:** buttons (ink filled, or a 25% ink outline), eyebrows above headings, template names, code tabs.
+- **White cards** on haze panels, **frosted cards** (white at 20 to 25%, blurred) on deep panels.
+- **Dark code cards** with pill tabs, line numbers and a Copy button; comment lines are not copied.
+- **Clouds:** soft blurred white shapes behind deep panels. **Kites** at most two per panel, hidden on phones.
+- Alternate panel tones so neighbouring sections never share one.
 
 ## Rules
 

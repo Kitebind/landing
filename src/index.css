@@ -20,6 +20,14 @@
   --success: #4cc38a;
   --code-key: #c9d3ef;
   --code-comment: #66739a;
+  /* The sky: light panels with navy ink, as in the closing call to action. */
+  --ink: #081030;
+  --ink-soft: rgb(13 26 69 / 72%);
+  --sky-50: #f2f7ff;
+  --sky-100: #dfeafd;
+  --sky-200: #bcd3fa;
+  --sky-300: #86aef0;
+  --sky-400: #5d86e0;
 }
 
 @theme inline {
@@ -39,6 +47,13 @@
   --color-success: var(--success);
   --color-code-key: var(--code-key);
   --color-code-comment: var(--code-comment);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-sky-50: var(--sky-50);
+  --color-sky-100: var(--sky-100);
+  --color-sky-200: var(--sky-200);
+  --color-sky-300: var(--sky-300);
+  --color-sky-400: var(--sky-400);
 }
 
 @layer base {
@@ -50,10 +65,8 @@
 }
 
 @layer utilities {
-  /* The faint blueprint grid behind the hero and diagrams. */
-  .blueprint {
-    background-image: linear-gradient(to right, rgb(150 172 255 / 7%) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(150 172 255 / 7%) 1px, transparent 1px);
-    background-size: 28px 28px;
-  }
+  /* Sky gradients: deep (hero, closing), dawn (lighter panels) and haze (cards). */
+  .sky-deep { background-image: linear-gradient(180deg, #86aef0 0%, #5d86e0 55%, #2450d8 100%); }
+  .sky-dawn { background-image: linear-gradient(180deg, #cfe0fc 0%, #9dbdf4 100%); }
+  .sky-haze { background-image: linear-gradient(180deg, #f4f8ff 0%, #dfeafd 100%); }
 }
