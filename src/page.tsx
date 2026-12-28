@@ -214,7 +214,7 @@ function Hero() {
           </div>
         </div>
         <figure className="relative mx-auto mt-16 -mr-4 -ml-4 max-w-[1040px] md:mx-auto">
-          <figcaption className="sr-only">The Kitebind console deploying Plausible Analytics from a template: the new app goes from Deploying to Running.</figcaption>
+          <figcaption className="sr-only">The Kitebind console deploying Immich from Templates: search, Deploy, the Deploy Immich panel with its generated domain, then Apps, where the new app goes from Deploying to Running.</figcaption>
           {/* The kite and its string are one drawing whose bottom-left corner is the knot on the window's top edge. */}
           <svg aria-hidden="true" viewBox="0 0 520 620" className="pointer-events-none absolute bottom-[calc(100%-28px)] left-1/2 hidden h-[620px] w-[520px] overflow-visible lg:block">
             <path d="M320 320 C 300.8 434, 147.2 518, 0 620" fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="1.4" />

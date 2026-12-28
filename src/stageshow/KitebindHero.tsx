@@ -4,9 +4,9 @@ import { Badge, Bar, Button, Collapse, Field, Stage, States, Text, Window, type 
 import './kitebind-hero.css'
 
 // Deploying an app, as Kitebind's console does it (server/web/src/pages/
-// templates.tsx and apps.tsx). On Templates the cursor searches "plau", and
-// the catalog narrows to Plausible; Deploy opens the real side panel,
-// "Deploy Plausible", with the server picked, the name filled in and a
+// templates.tsx and apps.tsx). On Templates the cursor searches "imm", and
+// the catalog narrows to Immich; Deploy opens the real side panel,
+// "Deploy Immich", with the server picked, the name filled in and a
 // generated sslip.io domain. Deploy there turns to Deploying, the console
 // goes to Apps, and the new app's status turns from Deploying to Running.
 // Plays once in view and keeps its payoff on screen.
@@ -20,9 +20,9 @@ type Phase = 'none' | 'deploying' | 'running'
 type S = { page: 'templates' | 'apps'; focus: boolean; query: string; sheet: boolean; busy: boolean; phase: Phase }
 
 const initial: S = { page: 'templates', focus: false, query: '', sheet: false, busy: false, phase: 'none' }
-const POSTER: S = { page: 'apps', focus: false, query: 'plau', sheet: false, busy: false, phase: 'running' }
+const POSTER: S = { page: 'apps', focus: false, query: 'imm', sheet: false, busy: false, phase: 'running' }
 
-const HOST = 'plausible-3f9a1c-203-0-113-7.sslip.io'
+const HOST = 'immich-3f9a1c-203-0-113-7.sslip.io'
 
 async function script(a: Act<S>) {
   // The phone column: the app arrives on Apps on its own, as the list refreshes
@@ -41,7 +41,7 @@ async function script(a: Act<S>) {
   await a.click()
   await a.set({ focus: true })
   await a.wait(250)
-  await a.type('query', 'plau', { interval: 130 })
+  await a.type('query', 'imm', { interval: 150 })
   await a.wait(700)
 
   a.mark('deploy')
@@ -74,10 +74,10 @@ async function script(a: Act<S>) {
 
 type Tpl = { name: string; meta?: string }
 const TEMPLATES: Tpl[] = [
-  { name: 'Plausible', meta: 'v3.2.1 · analytics' },
+  { name: 'Immich', meta: 'v3.4.2 · photos, videos' },
   { name: 'n8n' },
   { name: 'Uptime Kuma' },
-  { name: 'Immich' },
+  { name: 'Plausible' },
   { name: 'Paperless-ngx' },
   { name: 'Vaultwarden' },
 ]
@@ -141,12 +141,12 @@ function Sheet({ s }: { s: S }) {
       <div className="kb-scrim" data-show={s.sheet || undefined} />
       <aside className="kb-sheet" data-show={s.sheet || undefined}>
         <div className="kb-sheet__head">
-          <Text className="kb-sheet__title">Deploy Plausible</Text>
+          <Text className="kb-sheet__title">Deploy Immich</Text>
           <Bar w={300} h={5} tone={2} />
         </div>
         <div className="kb-sheet__body">
           <Field label="Server" value="edge-1 · 203.0.113.7 · online · 6 apps" trailing={<ChevronDownIcon size={14} strokeWidth={1.75} className="kb-icon" />} />
-          <Field label="Name" value="plausible" />
+          <Field label="Name" value="immich" />
           <div className="kb-domains">
             <Text className="ss-field__label">Domains</Text>
             <div className="kb-domain-set">
@@ -227,7 +227,7 @@ function Apps({ s, wide }: { s: S; wide: boolean }) {
         </div>
         <Collapse open={wide || s.phase !== 'none'}>
           <div className="kb-row kb-row--new">
-            <span className="kb-cell"><AppName name="plausible" tpl="plausible" /></span>
+            <span className="kb-cell"><AppName name="immich" tpl="immich" /></span>
             <span className="kb-cell"><Status phase={s.phase} /></span>
             {wide && <span className="kb-cell"><Text className="kb-server">edge-1</Text></span>}
             {wide && <span className="kb-cell"><Text className="kb-domain">{HOST}</Text></span>}

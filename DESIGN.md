@@ -142,7 +142,7 @@ No tracking tighter than -0.04em. No gradient text. No kickers above headings.
 - **Code card**: tabs (All-in-one, Add a server; template.toml, docker-compose.yml), line numbers, a small token
   highlighter, and a Copy button.
 - **Scenes** (`src/stageshow/`), each playing once in view and keeping its result; reduced motion shows the result:
-  - `KitebindHero`: Templates, search "plau", Deploy on Plausible, the "Deploy Plausible" side panel (Server, Name,
+  - `KitebindHero`: Templates, search "imm", Deploy on Immich, the "Deploy Immich" side panel (Server, Name,
     the generated sslip.io domain), Deploy, then Apps where the new app goes from Deploying to Running. The panel leaves
     out Environment and the compose file. On phones: the new app arriving on Apps.
   - `AddServerDemo`: the agent install command typed into a new server's terminal with the installer's real output;

@@ -136,7 +136,7 @@
   background: color-mix(in oklab, var(--ss-raised) 55%, var(--ss-surface));
   transition: opacity 0.3s ease, scale 0.3s ease;
 }
-/* Filtered out: the card fades where it stands, and Plausible, first, never moves */
+/* Filtered out: the card fades where it stands, and Immich, first, never moves */
 .kb-card[data-gone] { opacity: 0; scale: 0.97; }
 .kb-card__head { display: flex; align-items: center; gap: 12px; }
 .kb-logo { flex: none; width: 36px; height: 36px; border-radius: 9px; background: var(--ss-ink-2); }

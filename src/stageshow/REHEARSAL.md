@@ -9,9 +9,9 @@ are the console's own. Simplifications are listed per scene.
 Gold: `linear` for the sidebar window, `fade-crop` for the window fading out
 at its foot, `form-error` for a field and a button that change in place.
 
-Beats: Templates, click the search, type "plau" (the other cards fade where
-they stand, Plausible never moves), Deploy on Plausible, the "Deploy
-Plausible" side panel slides in (Server, Name, the generated sslip.io
+Beats: Templates, click the search, type "imm" (the other cards fade where
+they stand, Immich never moves), Deploy on Immich, the "Deploy Immich"
+side panel slides in (Server, Name, the generated sslip.io
 domain), Deploy turns to Deploying, the console goes to Apps (sidebar and
 breadcrumb crossfade), the new app goes from Deploying to Running. About
 14 s. Poster: Apps with the app Running.
