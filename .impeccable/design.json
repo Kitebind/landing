@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T20:27:51Z",
+  "title": "Design System: Kitebind landing page",
+  "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#07080c",
+        "tonalRamp": [
+          "#07080c",
+          "#0d0f15",
+          "#151821",
+          "#1f2330",
+          "#3a3f4d",
+          "#6b7080",
+          "#a1a5b0",
+          "#f2f3f5"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night sky",
+        "canonical": "#0a1230",
+        "tonalRamp": [
+          "#060a1c",
+          "#0a1230",
+          "#111c48",
+          "#16308f",
+          "#2450d8",
+          "#5b7ee6",
+          "#9db3ff",
+          "#e6ecff"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Kitebind blue",
+        "canonical": "#2450d8",
+        "tonalRamp": [
+          "#0c1a4a",
+          "#12287a",
+          "#1a3797",
+          "#2450d8",
+          "#3260ea",
+          "#7d9bff",
+          "#b9c9ff",
+          "#eef2ff"
+        ]
+      },
+      "kite": {
+        "role": "accent",
+        "displayName": "Kite yellow",
+        "canonical": "#ffc933",
+        "tonalRamp": [
+          "#3d2c00",
+          "#6b4f00",
+          "#a37800",
+          "#e0a800",
+          "#ffc933",
+          "#ffd866",
+          "#ffe9a6",
+          "#fff8e1"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "#f2f3f5"
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Quiet text",
+        "canonical": "#a1a5b0"
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card",
+        "canonical": "#0d0f15"
+      },
+      "link": {
+        "role": "accent",
+        "displayName": "Link",
+        "canonical": "#9db3ff"
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Running",
+        "canonical": "#4cc38a"
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Deploying",
+        "canonical": "#e5b454"
+      },
+      "destructive": {
+        "role": "status",
+        "displayName": "Blocked",
+        "canonical": "#e5534b"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The H1 only."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Section titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Leads and lists."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Commands, addresses and domains."
+      }
+    },
+    "shadows": [
+      {
+        "name": "scene-window",
+        "value": "0 0 0 1px rgba(255,255,255,0.12), 0 40px 90px -30px rgba(3,8,32,0.85)",
+        "purpose": "The console windows inside scenes."
+      }
+    ],
+    "motion": [
+      {
+        "name": "kite-sway",
+        "value": "7s ease-in-out infinite",
+        "purpose": "The kite's slow sway; off with reduced motion."
+      },
+      {
+        "name": "scene-once",
+        "value": "plays once in view",
+        "purpose": "Each console scene plays once and keeps its result."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Install button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The white Install button in the nav.",
+      "html": "<a class=\"ds-btn\" href=\"#install\">Install</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:10px;background:#f2f3f5;color:#07080c;font:500 14px/1 'Geist Variable',system-ui,sans-serif;text-decoration:none;transition:background .15s}.ds-btn:hover{background:#ffffff}.ds-btn:focus-visible{outline:2px solid #7d9bff;outline-offset:2px}.ds-btn:active{transform:scale(.98)}"
+    },
+    {
+      "name": "Install pill",
+      "kind": "custom",
+      "refersTo": "install-pill",
+      "description": "The first line of the install command with the yellow Copy install button.",
+      "html": "<div class=\"ds-pill\"><code class=\"ds-pill__cmd\"><span class=\"ds-pill__sigil\">$</span>curl -fsSLo kitebind-install https://github.com/…</code><button class=\"ds-pill__copy\" type=\"button\">Copy install</button></div>",
+      "css": ".ds-pill{display:flex;align-items:center;gap:12px;max-width:576px;padding:6px 6px 6px 16px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(7,8,12,.85)}.ds-pill__cmd{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:13.5px/1.6 'Geist Mono Variable',ui-monospace,monospace;color:#d4d7de}.ds-pill__sigil{margin-right:8px;color:#9db3ff}.ds-pill__copy{height:36px;padding:0 14px;border:0;border-radius:8px;background:#ffc933;color:#14161b;font:600 14px/1 'Geist Variable',system-ui,sans-serif;cursor:pointer}.ds-pill__copy:hover{background:rgba(255,201,51,.9)}.ds-pill__copy:focus-visible{outline:2px solid #7d9bff;outline-offset:2px}.ds-pill__copy:active{transform:scale(.98)}"
+    },
+    {
+      "name": "Template chip",
+      "kind": "chip",
+      "description": "A real template name in the catalog list.",
+      "html": "<span class=\"ds-chip\">Immich</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;height:28px;padding:0 10px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0d0f15;color:#f2f3f5;font:13px/1 'Geist Variable',system-ui,sans-serif}.ds-chip:hover{border-color:rgba(255,255,255,.2)}"
+    },
+    {
+      "name": "Status badge",
+      "kind": "chip",
+      "description": "The console's status tints, Running and Deploying.",
+      "html": "<span class=\"ds-state ds-state--go\"><i></i>Running</span> <span class=\"ds-state ds-state--look\"><i></i>Deploying</span>",
+      "css": ".ds-state{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:999px;font:500 12px/1 'Geist Variable',system-ui,sans-serif}.ds-state i{width:6px;height:6px;border-radius:50%;background:currentColor}.ds-state--go{background:rgba(76,195,138,.14);color:#4cc38a}.ds-state--look{background:rgba(229,180,84,.16);color:#e5b454}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "description": "Flat dark card with a hairline border, used for pricing and code.",
+      "html": "<div class=\"ds-card\"><b>€0</b> forever</div>",
+      "css": ".ds-card{padding:24px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:#0d0f15;color:#f2f3f5;font:15px/1.5 'Geist Variable',system-ui,sans-serif}.ds-card b{font-size:48px;font-weight:600;letter-spacing:-.03em}"
+    },
+    {
+      "name": "Scene plate",
+      "kind": "custom",
+      "refersTo": "scene-plate",
+      "description": "The blue plate cut from the sky that holds a console scene.",
+      "html": "<div class=\"ds-plate\"><div class=\"ds-plate__win\"></div></div>",
+      "css": ".ds-plate{position:relative;height:240px;overflow:hidden;border-radius:20px;background:linear-gradient(170deg,#3260ea 0%,#1f43c0 42%,#12287a 100%)}.ds-plate__win{position:absolute;top:32px;left:32px;right:32px;height:400px;border-radius:10px;background:#0e1016;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 90px -30px rgba(3,8,32,.85)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "the kite and its string",
+    "overview": "Kitebind keeps every container on a string, so the page is a night sky over the product. A kite flies at the top right of the hero, and its string runs down to a yellow knot on the top edge of the console window: the product is what the kite is tied to.",
+    "keyCharacteristics": [
+      "One dark theme. No light mode; `color-scheme: dark`.",
+      "Kite yellow is rationed: the kite, the knot, and the Copy install button.",
+      "Kitebind blue is the sky, the scene plates, and the console's own primary buttons.",
+      "Every scene is a real console flow, simplified, never invented."
+    ],
+    "rules": [
+      {
+        "name": "The Rationed Yellow Rule",
+        "body": "Yellow appears in three places: the kite, the knot, and Copy install. A fourth use dilutes the one thing the eye should follow from the kite to the action.",
+        "section": "colors"
+      },
+      {
+        "name": "The Real Console Rule",
+        "body": "A scene shows only screens, words, buttons and states that exist in `server/web`. Simplify by leaving things out and turning words into placeholder lines; never add a button, a state or a flow the console does not have. Check the console's code before changing a scene.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the H1 text exact and tag-free: CI greps the served HTML for it.",
+      "Do keep the footer doc links (installation, apps and templates, agent).",
+      "Do film every scene change with Stageshow's `film.mjs --gate` at 1280 and 390 until it prints \"rehearsal passed\".",
+      "Do keep `src/client.tsx` importing `index.css` before the page, so Tailwind's reset ranks below the kit's layer."
+    ],
+    "donts": [
+      "Don't add a light theme, a second accent colour, or yellow outside the kite, the knot and Copy install.",
+      "Don't use eyebrow kickers, gradient text, glass panels, or grids of icon cards as page structure.",
+      "Don't paste screenshots of the console; build the screen.",
+      "Don't load fonts, images or scripts from another origin; the CSP blocks them."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "91111765f9702dc2992466a92e6774298fbb76efc5203a358e2fc02527132d88"
+  }
+}

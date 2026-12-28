@@ -1,0 +1,59 @@
+/* The Firewall page's "Try a request" box, pinned with a bottom bleed on the
+   same blue stage as the add-server scene: the window one gutter in from the
+   top and sides, running off the bottom, the box and its verdict in view. */
+.fw-demo .ss-stage {
+  --g: 40px;
+  background: linear-gradient(170deg, #3260ea 0%, #1f43c0 42%, #12287a 100%);
+  border-radius: 20px;
+}
+.fw-demo .ss-stage[data-layout="compact"] { --g: 20px; }
+
+.fw-window {
+  position: absolute;
+  top: var(--g);
+  left: var(--g);
+  right: var(--g);
+  height: 760px;
+  box-shadow: var(--kb-shadow);
+  font-family: var(--ss-font);
+}
+.fw-window .ss-window__bar { border-bottom: 1px solid var(--ss-line); background: var(--ss-surface); }
+.fw-window .ss-window__body { background: var(--ss-surface); }
+
+.fw-page { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 18px; padding: 16px 22px; }
+.fw-head { display: grid; gap: 10px; }
+.fw-lead { display: grid; gap: 8px; }
+
+/* The console's side panel (bg-muted/60, rounded-xl, p-5) */
+.fw-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 18px;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--ss-raised) 70%, var(--ss-surface));
+}
+.fw-h2 { font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--ss-text-strong); }
+.fw-muted { display: flex; height: 14px; align-items: center; }
+.fw-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 2px; }
+
+.fw-form .ss-field__label { font-size: 12.5px; }
+.fw-form .ss-field__box { height: 36px; background: var(--ss-canvas); }
+/* The address is typed in the console's mono face */
+.fw-addr .ss-field__text { font-family: var(--ss-mono); font-size: 12px; }
+
+.fw-check { width: 100%; height: 36px; justify-content: center; transition: opacity 0.15s ease, transform 0.14s ease; }
+/* A wide button presses by less, so its edges move as little as a small one's */
+.fw-check[data-pressed] { transform: scale(0.99); }
+.fw-check[data-busy] { opacity: 0.55; }
+
+/* The console's alert spans the form, as a shadcn Alert does */
+.fw-out .ss-states { display: grid; justify-items: stretch; }
+.fw-out .ss-states__item > .kb-msg { flex: 1; }
+.fw-rest { position: absolute; right: 40px; top: 470px; width: 1px; height: 1px; }
+
+/* ---- Compact: the same page in the phone column ---- */
+.fw-demo .ss-stage[data-layout="compact"] .fw-page { padding: 14px; }
+.fw-demo .ss-stage[data-layout="compact"] .fw-panel { padding: 14px; gap: 10px; }
+.fw-demo .ss-stage[data-layout="compact"] .fw-form { gap: 12px; }
+.fw-demo .ss-stage[data-layout="compact"] .fw-rest { top: 300px; }

@@ -1,66 +1,42 @@
-/* Kitebind's console look (server/web/src/index.css): shadcn neutral, Kitebind
-   blue, Geist, 10px radius. Light or dark follows the system, as the console
-   and the landing page do. The page is the ground: no plate behind the window,
-   which fades out at its foot. */
-.kb-hero .ss-stage {
+/* Kitebind's console in its dark theme (server/web/src/index.css), because the landing page is a night sky
+   fading into Kitebind blue. The page is the ground: no plate behind the window, which fades out at its foot. */
+:is(.kb-hero, .kb-demo) .ss-stage {
   --g: 24px;
   --ss-font: "Geist Variable", Geist, system-ui, sans-serif;
-  --ss-canvas: oklch(0.968 0.006 264);
-  --ss-chrome: oklch(0.968 0.006 264);
-  --ss-surface: #ffffff;
-  --ss-raised: #ffffff;
-  --ss-line: oklch(0.922 0 0);
-  --ss-text-strong: oklch(0.145 0 0);
-  --ss-text: oklch(0.42 0 0);
-  --ss-text-faint: oklch(0.556 0 0);
-  --ss-icon: oklch(0.5 0 0);
-  --ss-accent: #2450d8;
-  --ss-accent-soft: rgba(36, 80, 216, 0.1);
-  --ss-success-text: #1a7f4b;
-  --ss-success-soft: rgba(26, 127, 75, 0.1);
-  --ss-success: #1a7f4b;
-  --ss-warning-text: #9a6200;
-  --ss-warning-soft: rgba(229, 160, 0, 0.14);
+  --ss-canvas: #0a0c12;
+  --ss-chrome: #0a0c12;
+  --ss-surface: #0e1016;
+  --ss-raised: #161922;
+  --ss-line: oklch(1 0 0 / 10%);
+  --ss-line-faint: oklch(1 0 0 / 6%);
+  --ss-text-strong: oklch(0.985 0 0);
+  --ss-text: oklch(0.8 0 0);
+  --ss-text-faint: oklch(0.708 0 0);
+  --ss-icon: oklch(0.708 0 0);
+  --ss-icon-faint: oklch(0.45 0 0);
+  --ss-ink-1: rgba(255, 255, 255, 0.05);
+  --ss-ink-2: rgba(255, 255, 255, 0.07);
+  --ss-ink-3: rgba(255, 255, 255, 0.1);
+  --ss-ink-4: rgba(255, 255, 255, 0.13);
+  --ss-ink-5: rgba(255, 255, 255, 0.2);
+  --ss-fill: #2a2c33;
+  --ss-accent: #2f5be6;
+  --ss-accent-soft: rgba(74, 114, 240, 0.2);
+  --ss-accent-text: #9db3ff;
+  --ss-success-text: #4cc38a;
+  --ss-success-soft: rgba(76, 195, 138, 0.14);
+  --ss-success: #4cc38a;
+  --ss-warning-text: #e5b454;
+  --ss-warning-soft: rgba(229, 180, 84, 0.16);
   --ss-radius-sm: 6px;
   --ss-radius-md: 8px;
   --ss-radius-lg: 10px;
   --ss-control: 34px;
-  --kb-nav-active: #ffffff;
-  --kb-shadow: 0 0 0 1px rgba(16, 24, 40, 0.06), 0 30px 70px -36px rgba(36, 80, 216, 0.45), 0 18px 36px -24px rgba(16, 24, 40, 0.22);
+  --ss-shadow-float: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 4px 16px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.3);
+  --kb-nav-active: #171a24;
+  --kb-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 40px 90px -30px rgba(3, 8, 32, 0.85);
   overflow: hidden;
   background: transparent;
-}
-@media (prefers-color-scheme: dark) {
-  .kb-hero .ss-stage {
-    --ss-canvas: oklch(0.12 0.008 264);
-    --ss-chrome: oklch(0.12 0.008 264);
-    --ss-surface: oklch(0.16 0.004 264);
-    --ss-raised: oklch(0.205 0 0);
-    --ss-line: oklch(1 0 0 / 10%);
-    --ss-line-faint: oklch(1 0 0 / 6%);
-    --ss-text-strong: oklch(0.985 0 0);
-    --ss-text: oklch(0.8 0 0);
-    --ss-text-faint: oklch(0.708 0 0);
-    --ss-icon: oklch(0.708 0 0);
-    --ss-icon-faint: oklch(0.45 0 0);
-    --ss-ink-1: rgba(255, 255, 255, 0.05);
-    --ss-ink-2: rgba(255, 255, 255, 0.07);
-    --ss-ink-3: rgba(255, 255, 255, 0.1);
-    --ss-ink-4: rgba(255, 255, 255, 0.13);
-    --ss-ink-5: rgba(255, 255, 255, 0.2);
-    --ss-fill: #313134;
-    --ss-accent: #4a72f0;
-    --ss-accent-soft: rgba(74, 114, 240, 0.2);
-    --ss-accent-text: #9db3ff;
-    --ss-success-text: #4cc38a;
-    --ss-success-soft: rgba(76, 195, 138, 0.14);
-    --ss-success: #4cc38a;
-    --ss-warning-text: #e5b454;
-    --ss-warning-soft: rgba(229, 180, 84, 0.16);
-    --ss-shadow-float: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 4px 16px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.3);
-    --kb-nav-active: oklch(0.2 0.01 264);
-    --kb-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 70px -30px rgba(74, 114, 240, 0.35), 0 24px 48px -20px rgba(0, 0, 0, 0.6);
-  }
 }
 
 .kb-icon { flex: none; color: var(--ss-icon); }
@@ -71,16 +47,16 @@
   position: absolute;
   inset: 0;
   padding: 28px var(--g) 0;
-  mask-image: linear-gradient(to bottom, #000 66%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 74%, transparent 98%);
 }
 .kb-window {
   width: 100%;
-  height: 600px;
+  height: 660px;
   box-shadow: var(--kb-shadow);
   font-family: var(--ss-font);
 }
 .kb-hero .ss-stage[data-layout="compact"] .kb-mask { padding: 16px 0 0 16px; }
-.kb-hero .ss-stage[data-layout="compact"] .kb-window { width: 420px; height: 400px; }
+.kb-hero .ss-stage[data-layout="compact"] .kb-window { width: 420px; height: 480px; }
 /* The page keeps to the phone column; only empty surface runs off the right */
 .kb-hero .ss-stage[data-layout="compact"] .kb-page { width: 342px; }
 
@@ -117,61 +93,138 @@
 .kb-body { background: var(--ss-surface); }
 
 /* ---- Page ---- */
-.kb-page { position: relative; display: flex; flex-direction: column; height: 100%; }
 .kb-bar { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
 .kb-window .ss-window__bar { border-bottom: 1px solid var(--ss-line); background: var(--ss-surface); }
 .kb-bar__rule { width: 1px; height: 16px; margin: 0 4px; background: var(--ss-line); }
 .kb-crumb { color: var(--ss-text-faint); }
 .kb-crumb--here { color: var(--ss-text-strong); }
-.kb-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 24px 24px 18px; }
-.kb-head__words { display: grid; gap: 10px; }
 .kb-title { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 30px; display: block; color: var(--ss-text-strong); }
-.kb-sub { display: flex; align-items: center; gap: 4px; height: 18px; overflow: hidden; font-size: 13.5px; line-height: 18px; color: var(--ss-text-faint); }
-.kb-sub__n { color: var(--ss-text-strong); font-weight: 500; }
 
-.kb-table {
-  margin: 0 24px;
+/* The active page's word and the others' lines share one slot in the sidebar */
+.kb-nav { transition: background-color 0.3s ease, box-shadow 0.3s ease; }
+.kb-nav .kb-icon { transition: color 0.3s ease; }
+.kb-nav__slot { display: grid; align-items: center; }
+.kb-nav__slot > * { grid-area: 1 / 1; transition: opacity 0.3s ease; }
+.kb-nav:not([data-active]) .kb-nav__label,
+.kb-nav[data-active] .kb-nav__slot > .ss-bar { opacity: 0; }
+
+/* Two console pages in one place: the console moves from one to the other */
+.kb-page { position: relative; height: 100%; }
+.kb-pg { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; transition: opacity 0.4s ease; }
+.kb-pg[data-show] { opacity: 1; }
+.kb-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 22px 24px 18px; }
+.kb-head--tight { padding-bottom: 14px; }
+.kb-head__words { display: grid; gap: 12px; }
+
+/* ---- Templates ---- */
+.kb-tools { display: grid; justify-items: start; gap: 12px; padding: 0 24px; }
+.kb-tabs { display: flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--ss-ink-1); }
+.kb-tab { display: flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--ss-text-strong); }
+.kb-tab[data-active] { background: var(--ss-raised); box-shadow: 0 0 0 1px var(--ss-line); }
+.kb-search { width: 340px; }
+.kb-search .ss-field__box { background: var(--ss-canvas); }
+.kb-chips { display: flex; gap: 6px; }
+.kb-chip { display: flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 13px; box-shadow: inset 0 0 0 1px var(--ss-ink-3); font-size: 12px; font-weight: 500; }
+.kb-chip[data-active] { background: var(--ss-accent); box-shadow: none; color: #fff; }
+.kb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 16px 24px; }
+.kb-card {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
   border: 1px solid var(--ss-line);
-  border-radius: 10px;
-  overflow: hidden;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--ss-raised) 55%, var(--ss-surface));
+  transition: opacity 0.3s ease, scale 0.3s ease;
 }
+/* Filtered out: the card fades where it stands, and Plausible, first, never moves */
+.kb-card[data-gone] { opacity: 0; scale: 0.97; }
+.kb-card__head { display: flex; align-items: center; gap: 12px; }
+.kb-logo { flex: none; width: 36px; height: 36px; border-radius: 9px; background: var(--ss-ink-2); }
+.kb-card__words { display: grid; gap: 6px; min-width: 0; }
+.kb-card__name { font-size: 14px; font-weight: 600; color: var(--ss-text-strong); }
+.kb-card__meta { font-size: 12px; color: var(--ss-text-faint); }
+.kb-card__desc { display: grid; gap: 8px; padding: 2px 0; }
+.kb-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+/* ---- The side panel Deploy opens (shadcn Sheet) ---- */
+.kb-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.5); opacity: 0; transition: opacity 0.35s ease; }
+.kb-scrim[data-show] { opacity: 1; }
+.kb-sheet {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 430px;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--ss-line);
+  background: var(--ss-surface);
+  box-shadow: -24px 0 60px -20px rgba(0, 0, 0, 0.6);
+  /* It slides the last stretch and fades in on the way, so no edge ever cuts
+     its words; it keeps its layer, so the text never hops as it lands */
+  opacity: 0;
+  transform: translateX(56px);
+  will-change: transform, opacity;
+  transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease;
+}
+.kb-sheet[data-show] { opacity: 1; transform: none; }
+.kb-sheet__head { display: grid; gap: 10px; padding: 16px 18px; border-bottom: 1px solid var(--ss-line); }
+.kb-sheet__title { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--ss-text-strong); }
+.kb-sheet__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px 18px; }
+.kb-sheet .ss-field__label { font-size: 12.5px; }
+.kb-sheet .ss-field__box { background: var(--ss-canvas); }
+.kb-domains { display: grid; gap: 6px; }
+.kb-domain-set { display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: 8px; padding: 10px; border: 1px solid var(--ss-line); border-radius: 10px; }
+.kb-sheet__deploy { justify-self: start; transition: opacity 0.2s ease, transform 0.14s ease; }
+.kb-sheet__deploy[data-busy] { opacity: 0.6; }
+
+/* ---- Apps ---- */
+.kb-count { padding: 0 24px 12px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--ss-text-strong); }
+.kb-table { margin: 0 24px; border: 1px solid var(--ss-line); border-radius: 10px; overflow: hidden; }
 .kb-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.7fr) minmax(0, 1.3fr) 112px;
+  grid-template-columns: minmax(0, 1.1fr) 108px 64px minmax(0, 2fr) 60px 16px;
+  column-gap: 14px;
   align-items: center;
-  height: 50px;
+  height: 56px;
   padding: 0 16px;
   border-top: 1px solid var(--ss-line);
   font-size: 13.5px;
 }
-.kb-row--head { height: 40px; border-top: 0; background: color-mix(in oklab, var(--ss-canvas) 60%, transparent); }
-.kb-row--new { background: color-mix(in oklab, var(--ss-accent) 4%, transparent); }
-.kb-hero .ss-stage[data-layout="compact"] .kb-row { grid-template-columns: minmax(0, 1fr) 112px; }
+.kb-row--head { height: 38px; border-top: 0; background: color-mix(in oklab, var(--ss-canvas) 60%, transparent); }
+.kb-row--new { background: color-mix(in oklab, var(--ss-accent) 5%, transparent); }
 .kb-cell { display: flex; align-items: center; min-width: 0; }
+.kb-cell--end { justify-content: flex-end; }
+.kb-appname { display: grid; gap: 3px; min-width: 0; }
 .kb-app { font-weight: 500; color: var(--ss-text-strong); }
+.kb-tpl { font-size: 12px; color: var(--ss-text-faint); }
 .kb-server { color: var(--ss-text); }
-.kb-domain { color: var(--ss-text); }
-.kb-domain--new { opacity: 0; transition: opacity 450ms ease; }
-.kb-domain--new[data-show] { opacity: 1; }
-.kb-rest { position: absolute; left: 56%; top: 62%; width: 1px; height: 1px; }
+.kb-domain { font-size: 12.5px; color: var(--ss-text); white-space: nowrap; }
+.kb-rest { position: absolute; left: 62%; top: 380px; width: 1px; height: 1px; }
 
+/* ---- Compact: Apps alone, the page kept to the phone column ---- */
+.kb-hero .ss-stage[data-layout="compact"] .kb-row { grid-template-columns: minmax(0, 1fr) 112px; }
 .kb-hero .ss-stage[data-layout="compact"] .kb-head { padding: 20px 16px 14px; }
+.kb-hero .ss-stage[data-layout="compact"] .kb-count { padding: 0 16px 10px; }
 .kb-hero .ss-stage[data-layout="compact"] .kb-table { margin: 0 16px; }
-
-/* ---- Template picker ---- */
-.kb-pop {
-  position: absolute;
-  padding: 6px;
-  border-radius: 12px;
-  --ss-popover-bg: var(--ss-raised);
-  font-family: var(--ss-font);
-}
-.kb-pop__field { margin-bottom: 4px; }
-.kb-pop__list { display: grid; }
-.kb-pop__item { display: flex; align-items: center; gap: 9px; height: 34px; padding: 0 10px; border-radius: 7px; font-size: 13.5px; }
-.kb-pop__item[data-active] { background: var(--ss-accent-soft); }
-.kb-pop__item[data-active] .kb-icon { color: var(--ss-accent); }
-.kb-pop__label { flex: 1; color: var(--ss-text-strong); }
-
-.kb-busy { padding-left: 8px; }
+.kb-hero .ss-stage[data-layout="compact"] .kb-rest { top: 260px; }
+/* The phone column's story has no hand in it: the list refreshes on its own */
+.kb-hero .ss-stage[data-layout="compact"] .ss-cursor { display: none; }
 .kb-table .kb-row { will-change: transform; }
+
+/* ---- The console's message box (ui.tsx Msg, a shadcn Alert) ---- */
+.kb-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid var(--ss-line);
+  border-radius: 10px;
+  background: var(--ss-surface);
+  font-size: 13px;
+  line-height: 18px;
+  color: #ff8a80;
+}
+.kb-msg[data-ok] { color: var(--ss-text-strong); }
+.kb-msg__icon { flex: none; margin-top: 1px; }
+.kb-msg[data-ok] .kb-msg__icon { color: var(--ss-success-text); }

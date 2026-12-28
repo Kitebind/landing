@@ -1,9 +1,10 @@
 import { KitebindHero } from "./stageshow/KitebindHero";
+import { FirewallDemo } from "./stageshow/FirewallDemo";
+import { AddServerDemo } from "./stageshow/AddServerDemo";
 import { useState } from "react";
 import {
-  ArrowRightIcon, ArrowUpRightIcon, BoxesIcon, CheckIcon, CopyIcon, EyeIcon, GlobeIcon, KeyRoundIcon,
-  ListChecksIcon, LockIcon, type LucideIcon, RadioTowerIcon,
-  ServerIcon, ShieldCheckIcon, TrashIcon,
+  ArrowRightIcon, ArrowUpRightIcon, CheckIcon, CopyIcon, EyeIcon, KeyRoundIcon, ListChecksIcon,
+  LockIcon, type LucideIcon, RadioTowerIcon, TrashIcon,
 } from "lucide-react";
 
 const GITHUB = "https://github.com/Kitebind";
@@ -19,6 +20,8 @@ sudo ./kitebind-install aio --domain kitebind.example.com`,
   "Add a server": `# copied from Console → Agents → Install an agent
 sudo ./kitebind-install agent --url https://kitebind.example.com --secret kbe_…`,
 };
+/** What a copy button puts on the clipboard: the commands, without comment lines. */
+const runnable = (text: string) => text.split("\n").filter((l) => !l.startsWith("#")).join("\n");
 
 export function Page() {
   return (
@@ -27,10 +30,10 @@ export function Page() {
       <Nav />
       <main id="main">
         <Hero />
-        <Install />
-        <Features />
-        <Servers />
         <Templates />
+        <Servers />
+        <Edge />
+        <Install />
         <Security />
         <Pricing />
         <Closing />
@@ -40,70 +43,63 @@ export function Page() {
   );
 }
 
-/* ------------------------------------------------------------------ the console's components, in plain Tailwind */
+/* ------------------------------------------------------------------ parts */
 
 const Kite = ({ className }: { className?: string }) => (
   <svg aria-hidden="true" viewBox="0 0 22 30" className={className}><path d="M11 0 22 11H0Z" fill="#ffc933" /><path d="M0 11H11V30Z" fill="#fff" /><path d="M22 11H11V30Z" fill="#fff" opacity=".7" /></svg>
 );
 
-/** The big kite from the console's sign-in page. */
-const BigKite = ({ className }: { className?: string }) => (
-  <svg aria-hidden="true" viewBox="900 180 360 440" className={className}>
-    <path d="M1078 190 924 316 1026 390Z" fill="#ffd866" /><path d="M1078 190 1246 428 1026 390Z" fill="#ffc933" />
-    <path d="M924 316 1026 390 988 610Z" fill="#5b7ff2" /><path d="M1246 428 1026 390 988 610Z" fill="#2f56d3" />
-  </svg>
-);
-
 const Brand = () => (
-  <a href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-    <span className="bg-primary flex size-8 items-center justify-center rounded-lg"><Kite className="h-5" /></span>Kitebind
+  <a href="/" className="flex items-center gap-2.5 text-[17px] font-semibold tracking-tight">
+    <Kite className="h-6" />Kitebind
   </a>
 );
 
 const BUTTON = {
-  default: "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
-  outline: "border bg-background shadow-xs hover:bg-accent dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
-  ghost: "hover:bg-accent text-muted-foreground hover:text-foreground",
+  default: "bg-white text-[#07080c] hover:bg-white/85",
+  outline: "border border-white/15 text-foreground hover:bg-white/6",
+  ghost: "text-muted-foreground hover:text-foreground hover:bg-white/6",
 };
 function Button({ href, children, variant = "default", size = "default" }: { href: string; children: React.ReactNode; variant?: keyof typeof BUTTON; size?: "default" | "lg" }) {
   return (
-    <a href={href} {...linkProps(href)} className={cn("inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all [&_svg]:size-4", size === "lg" ? "h-10 px-6" : "h-9 px-4", BUTTON[variant])}>
+    <a href={href} {...linkProps(href)} className={cn("inline-flex shrink-0 items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors [&_svg]:size-4", size === "lg" ? "h-11 px-5" : "h-9 px-4", BUTTON[variant])}>
       {children}
     </a>
   );
 }
 
-const Badge = ({ children, className }: { children: React.ReactNode; className?: string }) => (
-  <span className={cn("inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap", className)}>{children}</span>
-);
-
 type Tone = "go" | "stop" | "look" | "";
-const TINT: Record<Tone, [string, string]> = {
-  go: ["bg-success/10 text-success", "bg-success"], stop: ["bg-destructive/10 text-destructive", "bg-destructive"],
-  look: ["bg-warning/12 text-warning", "bg-warning"], "": ["bg-muted text-muted-foreground", "bg-muted-foreground"],
+const TINT: Record<Tone, string> = {
+  go: "bg-success/12 text-success", stop: "bg-destructive/12 text-destructive", look: "bg-warning/14 text-warning", "": "bg-white/6 text-muted-foreground",
 };
 const State = ({ tone = "", children }: { tone?: Tone; children: React.ReactNode }) => (
-  <Badge className={cn("border-transparent", TINT[tone][0])}><span aria-hidden="true" className={cn("size-1.5 rounded-full", TINT[tone][1])} />{children}</Badge>
+  <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap", TINT[tone])}>
+    <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />{children}
+  </span>
 );
 
 const Card = ({ className, children }: { className?: string; children: React.ReactNode }) => (
-  <div className={cn("bg-card text-card-foreground rounded-xl border shadow-sm", className)}>{children}</div>
+  <div className={cn("bg-card text-card-foreground rounded-2xl border border-white/10", className)}>{children}</div>
 );
 
-/** A section's heading, set like the console's page headers. */
-function Heading({ kicker, title, lead }: { kicker: string; title: string; lead?: string }) {
+function Heading({ title, lead, id }: { title: string; lead?: string; id?: string }) {
   return (
-    <header className="grid content-start gap-3">
-      <p className="text-primary text-sm font-medium">{kicker}</p>
-      <h2 className="max-w-2xl text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-4xl">{title}</h2>
-      {lead && <p className="text-muted-foreground max-w-2xl text-pretty sm:text-lg">{lead}</p>}
+    <header className="grid content-start gap-4">
+      <h2 id={id} className="max-w-2xl text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-balance sm:text-[2.6rem]">{title}</h2>
+      {lead && <p className="text-muted-foreground max-w-xl text-pretty sm:text-lg">{lead}</p>}
     </header>
   );
 }
 
-const Wrap = ({ id, className, children }: { id?: string; className?: string; children: React.ReactNode }) => (
-  <section id={id} className={cn("mx-auto w-full max-w-6xl scroll-mt-20 px-4 md:px-8", className)}>{children}</section>
+const Wrap = ({ id, className, children, label }: { id?: string; className?: string; children: React.ReactNode; label?: string }) => (
+  <section id={id} aria-labelledby={label} className={cn("mx-auto w-full max-w-6xl scroll-mt-20 px-4 md:px-8", className)}>{children}</section>
 );
+
+function useCopy() {
+  const [copied, setCopied] = useState(false);
+  const copy = (text: string) => navigator.clipboard?.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1600); });
+  return [copied, copy] as const;
+}
 
 /** Code with line numbers, as in the console's command boxes. */
 function Code({ text }: { text: string }) {
@@ -111,7 +107,7 @@ function Code({ text }: { text: string }) {
     <ol className="font-mono text-[13px] leading-relaxed">
       {text.split("\n").map((line, i) => (
         <li key={i} className="flex gap-4">
-          <span aria-hidden="true" className="text-muted-foreground/60 w-4 shrink-0 text-right select-none">{i + 1}</span>
+          <span aria-hidden="true" className="w-4 shrink-0 text-right text-white/25 select-none">{i + 1}</span>
           <span className="min-w-0 break-all whitespace-pre-wrap">{tokens(line)}</span>
         </li>
       ))}
@@ -129,7 +125,7 @@ function tokens(line: string): React.ReactNode {
     const t = m[0];
     const cls = t.startsWith('"') || t.startsWith("http") ? "text-success"
       : t.startsWith("${") ? "text-warning"
-      : t.startsWith("[") || /^(sudo|curl|chmod|\.\/kitebind-install)$/.test(t.trim()) ? "text-primary"
+      : t.startsWith("[") || /^(sudo|curl|chmod|\.\/kitebind-install)$/.test(t.trim()) ? "text-link"
       : t.trim().startsWith("-") ? "text-muted-foreground" : "";
     out.push(<span key={k++} className={cls}>{t}</span>);
     last = m.index + t.length;
@@ -138,44 +134,59 @@ function tokens(line: string): React.ReactNode {
   return out.length ? out : " ";
 }
 
-/** A card with shadcn-style tabs and a copy button. */
+/** A card with tabs and a copy button. */
 function CodeCard<T extends string>({ files, label }: { files: Record<T, string>; label: string }) {
   const names = Object.keys(files) as T[];
   const [tab, setTab] = useState<T>(names[0]);
-  const [copied, setCopied] = useState(false);
+  const [copied, copy] = useCopy();
   const text = files[tab];
-  const copy = () => navigator.clipboard?.writeText(text.split("\n").filter((l) => !l.startsWith("#")).join("\n")).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); });
   return (
-    <Card className="min-w-0 p-3">
-      <div className="flex items-center justify-between gap-2 pb-3">
-        <div role="tablist" aria-label={label} className="bg-muted text-muted-foreground inline-flex min-w-0 rounded-lg p-[3px]">
+    <Card className="min-w-0 p-2">
+      <div className="flex items-center justify-between gap-2 p-1 pb-2">
+        <div role="tablist" aria-label={label} className="inline-flex min-w-0 rounded-lg bg-white/5 p-[3px]">
           {names.map((n) => (
             <button key={n} type="button" role="tab" aria-selected={tab === n} onClick={() => setTab(n)}
-              className={cn("truncate rounded-md px-3 py-1 text-sm font-medium transition-colors", tab === n ? "bg-background text-foreground dark:bg-input/30 shadow-sm" : "hover:text-foreground")}>{n}</button>
+              className={cn("truncate rounded-md px-3 py-1 text-sm font-medium transition-colors", tab === n ? "bg-white/10 text-foreground" : "text-muted-foreground hover:text-foreground")}>{n}</button>
           ))}
         </div>
-        <button type="button" aria-label={`Copy ${tab}`} onClick={copy} className={cn("inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-3 text-sm font-medium", BUTTON.outline)}>
+        <button type="button" aria-label={`Copy ${tab}`} onClick={() => copy(runnable(text))} className={cn("inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-medium", BUTTON.outline)}>
           {copied ? <CheckIcon className="text-success size-4" /> : <CopyIcon className="size-4" />}{copied ? "Copied" : "Copy"}
         </button>
         <span className="sr-only" aria-live="polite">{copied ? "Copied" : ""}</span>
       </div>
-      <div role="tabpanel" aria-label={tab} className="bg-muted/60 rounded-lg p-4"><Code text={text} /></div>
+      <div role="tabpanel" aria-label={tab} className="rounded-xl bg-[#08090d] p-4"><Code text={text} /></div>
     </Card>
+  );
+}
+
+/** The install command on one line, copying all three. The page's main action. */
+function InstallLine() {
+  const [copied, copy] = useCopy();
+  const first = INSTALL["All-in-one"].split("\n")[0];
+  return (
+    <div className="flex max-w-xl items-center gap-3 rounded-xl border border-white/12 bg-[#07080c]/85 p-1.5 pl-4 shadow-[0_18px_40px_-24px_#000]">
+      <code className="min-w-0 flex-1 truncate font-mono text-[13.5px] text-[#d4d7de]"><span aria-hidden="true" className="text-link mr-2 select-none">$</span>{first}</code>
+      <button type="button" onClick={() => copy(runnable(INSTALL["All-in-one"]))}
+        className="bg-kite hover:bg-kite/90 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3.5 text-sm font-semibold text-[#14161b] transition-colors">
+        {copied ? <CheckIcon className="size-4" /> : <CopyIcon className="size-4" />}{copied ? "Copied" : "Copy install"}
+      </button>
+      <span className="sr-only" aria-live="polite">{copied ? "Install commands copied" : ""}</span>
+    </div>
   );
 }
 
 /* ------------------------------------------------------------------ sections */
 
 function Nav() {
-  const links: [string, string][] = [["#features", "Features"], ["#servers", "Servers"], ["#templates", "Templates"], ["#pricing", "Pricing"], [DOCS, "Docs"]];
+  const links: [string, string][] = [["#templates", "Templates"], ["#servers", "Servers"], ["#security", "Security"], ["#pricing", "Pricing"], [DOCS, "Docs"]];
   return (
-    <header className="bg-background/90 sticky top-0 z-40 border-b backdrop-blur">
-      <nav aria-label="Main" className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 px-4 md:px-8">
+    <header className="sticky top-0 z-40 border-b border-white/6 bg-[#07080c]/75 backdrop-blur-md">
+      <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 md:px-8">
         <Brand />
-        <ul className="text-muted-foreground hidden items-center gap-6 text-sm md:flex">
+        <ul className="text-muted-foreground hidden items-center gap-7 text-sm md:flex">
           {links.map(([h, t]) => <li key={t}><a className="hover:text-foreground transition-colors" href={h} {...linkProps(h)}>{t}</a></li>)}
         </ul>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <span className="max-sm:hidden"><Button href={GITHUB} variant="ghost">GitHub</Button></span>
           <Button href="#install">Install</Button>
         </div>
@@ -186,117 +197,51 @@ function Nav() {
 
 function Hero() {
   return (
-    <div className="relative isolate overflow-hidden">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_0%,color-mix(in_oklab,var(--primary)_16%,transparent),transparent_60%)]" />
-      <BigKite className="pointer-events-none absolute top-12 right-[4%] -z-10 hidden h-64 origin-bottom animate-[kite-sway_7s_ease-in-out_infinite] lg:block xl:right-[10%]" />
-      <div className="mx-auto max-w-6xl px-4 pt-16 pb-24 md:px-8 md:pt-24">
-        <div className="grid max-w-2xl justify-items-start gap-6">
-          <Badge className="bg-background/70 text-muted-foreground rounded-full px-3 py-1 backdrop-blur"><span className="bg-success size-1.5 rounded-full" />Self-hosted · free for personal and business use</Badge>
-          <h1 className="text-[2.6rem] leading-[1.05] font-semibold tracking-[-0.03em] text-balance sm:text-6xl">Every container, on every server, in one place.</h1>
-          <p className="text-muted-foreground text-lg text-pretty">
-            Kitebind is a Docker manager with a firewall built in. One small agent per server deploys apps from 850+
-            templates, controls every container, gives apps a domain with HTTPS and keeps bots out.
+    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
+      {/* A night sky that turns Kitebind blue towards the horizon, where the console sits. */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#07080c_0%,#0a1230_28%,#16308f_58%,#2450d8_76%,#1a3797_88%,#07080c_100%)]" />
+      <div aria-hidden="true" className="stars absolute inset-x-0 top-0 -z-10 h-[46%]" />
+      <div className="mx-auto max-w-6xl px-4 pt-16 md:px-8 md:pt-24">
+        <div className="grid max-w-[40rem] grid-cols-[minmax(0,1fr)] justify-items-start gap-6">
+          <h1 id="hero-title" className="text-[2.6rem] leading-[1.03] font-semibold tracking-[-0.035em] text-balance sm:text-[4.1rem]">Every container, on every server, in one place.</h1>
+          <p className="max-w-xl text-lg text-pretty text-[#b8bdd0]">
+            Kitebind is a self-hosted Docker manager with a firewall built in. Deploy 850+ apps across your servers and keep
+            every one of them on a string.
           </p>
-          <div className="flex flex-wrap gap-3">
-            <Button href="#install" size="lg">Install Kitebind<ArrowRightIcon /></Button>
-            <Button href={DOCS} variant="outline" size="lg">Read the docs<ArrowUpRightIcon /></Button>
+          <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-3">
+            <InstallLine />
+            <p className="text-[13px] text-[#8e95ad]">Linux on x86_64 or arm64 · installs Docker if needed · free for personal and business use</p>
           </div>
         </div>
-        <figure className="mt-12 -mx-4 md:mx-0">
+        <figure className="relative mx-auto mt-16 -mr-4 -ml-4 max-w-[1040px] md:mx-auto">
           <figcaption className="sr-only">The Kitebind console deploying Plausible Analytics from a template: the new app goes from Deploying to Running.</figcaption>
+          {/* The kite and its string are one drawing whose bottom-left corner is the knot on the window's top edge. */}
+          <svg aria-hidden="true" viewBox="0 0 520 620" className="pointer-events-none absolute bottom-[calc(100%-28px)] left-1/2 hidden h-[620px] w-[520px] overflow-visible lg:block">
+            <path d="M320 320 C 300.8 434, 147.2 518, 0 620" fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="1.4" />
+            <g transform="translate(320 320) scale(.611) translate(-988 -610)">
+              <g className="kite-fly">
+                <path d="M1078 190 924 316 1026 390Z" fill="#ffd866" /><path d="M1078 190 1246 428 1026 390Z" fill="#ffc933" />
+                <path d="M924 316 1026 390 988 610Z" fill="#9db3ff" /><path d="M1246 428 1026 390 988 610Z" fill="#5b7ff2" />
+              </g>
+            </g>
+          </svg>
           <KitebindHero />
+          <span aria-hidden="true" className="bg-kite absolute top-[28px] left-1/2 z-10 hidden size-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-4 ring-[#ffc933]/25 lg:block" />
         </figure>
       </div>
-    </div>
-  );
-}
-
-function Install() {
-  return (
-    <Wrap id="install" className="grid items-center gap-10 py-20 lg:grid-cols-[1fr_1.3fr]">
-      <Heading kicker="Install" title="Up and running in a few minutes." lead="One command installs the console and an agent on the same server. Add more servers later with a one-time secret from the console." />
-      <div className="grid min-w-0 gap-3">
-        <CodeCard label="Install" files={INSTALL} />
-        <p className="text-muted-foreground text-sm">Linux on x86_64 or arm64. Installs Docker if needed; run it again to upgrade. <a className="text-foreground underline underline-offset-4" href={`${DOCS}/installation.md`} {...ext}>All options</a></p>
-      </div>
-    </Wrap>
-  );
-}
-
-function Features() {
-  const items: [LucideIcon, string, string][] = [
-    [BoxesIcon, "Apps from templates", "Pick from 850+ templates or paste your own compose file. Passwords, keys and a domain are generated for you."],
-    [ServerIcon, "Every container", "See every container on each server, the ones you started by hand too. Start, stop, restart, remove and read logs."],
-    [GlobeIcon, "Domains with HTTPS", "Give an app a domain and the agent routes it through Caddy with a certificate. Try a free sslip.io name first."],
-    [ShieldCheckIcon, "Firewall and bot check", "Block countries, networks and bad bots in front of your sites, with a quiet bot check instead of puzzles."],
-  ];
-  return (
-    <Wrap id="features" className="grid gap-10 border-t py-20">
-      <Heading kicker="Features" title="A Docker manager that also guards the door." lead="Everything you would otherwise script by hand, across every server you own." />
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {items.map(([Icon, title, text]) => (
-          <li key={title}><Card className="grid h-full content-start gap-3 p-6">
-            <span className="bg-primary/10 text-primary flex size-9 items-center justify-center rounded-lg"><Icon className="size-5" /></span>
-            <h3 className="font-semibold tracking-tight">{title}</h3>
-            <p className="text-muted-foreground text-sm leading-relaxed">{text}</p>
-          </Card></li>
-        ))}
-      </ul>
-    </Wrap>
-  );
-}
-
-function Servers() {
-  const rows: [string, string, string, Tone, string][] = [
-    ["kb-plausible-plausible-1", "1.2%", "214 MB", "go", "Running"],
-    ["kb-n8n-n8n-1", "2.8%", "331 MB", "go", "Running"],
-    ["kb-uptime-kuma-1", "0.6%", "88 MB", "go", "Running"],
-    ["postgres", "0.9%", "182 MB", "go", "Running"],
-    ["backup-job", "–", "–", "", "Exited"],
-  ];
-  return (
-    <Wrap id="servers" className="grid items-center gap-10 border-t py-20 lg:grid-cols-2">
-      <div className="grid gap-6">
-        <Heading kicker="Servers" title="Every container, not just yours." lead="Each agent reports its machine and all of its containers. It calls your console; nothing ever connects to it." />
-        <ul className="grid gap-3 text-sm">
-          {["CPU, memory and disk for every machine and container", "Start, stop, restart, remove and read logs", "Add a server with one command and a one-time secret"].map((t) => (
-            <li key={t} className="flex items-start gap-2.5"><CheckIcon className="text-primary mt-0.5 size-4 shrink-0" />{t}</li>
-          ))}
-        </ul>
-      </div>
-      <Card className="min-w-0 overflow-hidden">
-        <div className="flex items-center justify-between gap-3 border-b p-4">
-          <div className="grid gap-0.5"><p className="font-semibold">edge-1</p><p className="text-muted-foreground text-xs">Ubuntu 24.04 · Docker 29.1 · 4 cores</p></div>
-          <State tone="go">Online</State>
-        </div>
-        <table className="w-full table-fixed text-sm">
-          <caption className="sr-only">Containers on an example server</caption>
-          <thead className="text-muted-foreground text-left"><tr className="border-b"><th className="w-[50%] px-4 py-2.5 font-medium">Container</th><th className="font-medium">CPU</th><th className="font-medium max-sm:hidden">Memory</th><th className="pr-4 text-right font-medium">State</th></tr></thead>
-          <tbody>
-            {rows.map(([c, cpu, mem, tone, label]) => (
-              <tr key={c} className="hover:bg-muted/50 border-b last:border-0">
-                <td className="truncate px-4 py-3 font-mono text-[13px]">{c}</td>
-                <td className="text-muted-foreground tabular-nums">{cpu}</td>
-                <td className="text-muted-foreground tabular-nums max-sm:hidden">{mem}</td>
-                <td className="pr-4 text-right"><State tone={tone}>{label}</State></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Card>
-    </Wrap>
+    </section>
   );
 }
 
 function Templates() {
-  const names = ["Plausible", "n8n", "Uptime Kuma", "Grafana", "Gitea", "Nextcloud", "Ghost", "Immich", "Vaultwarden", "Supabase", "Metabase", "Outline", "Mattermost", "Jellyfin", "Umami", "Directus", "Pocketbase", "Paperless-ngx"];
+  const names = ["Plausible", "n8n", "Uptime Kuma", "Immich", "Vaultwarden", "Jellyfin", "Paperless-ngx", "Home Assistant", "Grafana", "Ghost", "Nextcloud AIO", "Supabase", "Metabase", "Outline", "Mattermost", "Umami", "Directus", "PocketBase", "BookStack", "Forgejo", "Excalidraw", "Actual Budget", "Audiobookshelf", "Authentik", "Baserow", "WordPress", "Penpot", "Wiki.js"];
   return (
-    <Wrap id="templates" className="grid items-center gap-10 border-t py-20 lg:grid-cols-[1fr_1.1fr]">
-      <div className="grid gap-6">
-        <Heading kicker="Templates" title="850+ apps, one click each." lead="Kitebind keeps its own template catalog in the Dokploy format: a docker-compose.yml plus a template.toml is all a template needs, and your own compose files work too." />
-        <ul className="flex flex-wrap gap-2" aria-label="Some of the templates">
-          {names.map((n) => <li key={n}><Badge className="bg-card px-2.5 py-1 text-[13px] font-normal">{n}</Badge></li>)}
-          <li className="text-muted-foreground px-1 py-1 text-[13px]">and 835 more</li>
+    <Wrap id="templates" label="templates-title" className="grid items-start gap-12 py-24 md:py-32 lg:grid-cols-[1fr_1.1fr]">
+      <div className="grid gap-8">
+        <Heading id="templates-title" title="850+ apps, one click each." lead="Kitebind keeps its own template catalog in the Dokploy format. Passwords, keys and a domain are generated for you, and your own compose files work too." />
+        <ul className="flex flex-wrap gap-1.5" aria-label="Some of the templates">
+          {names.map((n) => <li key={n} className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[13px] text-[#d4d7de]">{n}</li>)}
+          <li className="text-muted-foreground px-1.5 py-1 text-[13px]">and 820 more</li>
         </ul>
       </div>
       <CodeCard label="Template files" files={{
@@ -327,6 +272,56 @@ volumes:
   );
 }
 
+function Servers() {
+  return (
+    <Wrap id="servers" label="servers-title" className="grid items-center gap-12 border-t border-white/6 py-24 md:py-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)]">
+      <div className="grid gap-8">
+        <Heading id="servers-title" title="Add a server with one command." lead="Copy the command from the console and run it on the new machine. Its agent calls your console, nothing ever connects to it, and every container on it shows up, the ones you started by hand too." />
+        <ul className="grid gap-3 text-[15px]">
+          {["CPU, memory and disk for every machine and container", "Start, stop, restart, remove and read logs", "A one-time secret, never your password, on the server"].map((t) => (
+            <li key={t} className="flex items-start gap-3"><CheckIcon className="text-link mt-0.5 size-4 shrink-0" />{t}</li>
+          ))}
+        </ul>
+      </div>
+      <figure className="-mx-4 min-w-0 md:mx-0">
+        <figcaption className="sr-only">A terminal on a new server, nas-01, runs the Kitebind agent install command; in the console behind it, nas-01 appears in Servers as Never reported, then turns Online with its CPU, memory, disk and six running containers.</figcaption>
+        <AddServerDemo />
+      </figure>
+    </Wrap>
+  );
+}
+
+function Edge() {
+  return (
+    <Wrap id="edge" label="edge-title" className="grid items-center gap-12 border-t border-white/6 py-24 md:py-32 lg:grid-cols-[minmax(0,600px)_minmax(0,1fr)]">
+      <figure className="-mx-4 min-w-0 md:mx-0 lg:order-first">
+        <figcaption className="sr-only">The console's Firewall page, Try a request: an ordinary search address is checked and would be let through; then union select password is added to its query, and the check says SQL injection was found in the query and it would be blocked.</figcaption>
+        <FirewallDemo />
+      </figure>
+      <div className="grid gap-8">
+        <Heading id="edge-title" title="A firewall in front of every app." lead="Give an app a domain and the agent serves it through Caddy with a certificate. Every request is checked for known attacks on the way in, and you can try any address first to see what would happen." />
+        <ul className="grid gap-3 text-[15px]">
+          {["Watch first, then block attacks with a 403", "Block countries and networks, and set rate limits", "A quiet bot check for your forms, no puzzles", "A free sslip.io name before you point a real domain"].map((t) => (
+            <li key={t} className="flex items-start gap-3"><CheckIcon className="text-link mt-0.5 size-4 shrink-0" />{t}</li>
+          ))}
+        </ul>
+      </div>
+    </Wrap>
+  );
+}
+
+function Install() {
+  return (
+    <Wrap id="install" label="install-title" className="grid items-center gap-12 border-t border-white/6 py-24 md:py-32 lg:grid-cols-[1fr_1.3fr]">
+      <Heading id="install-title" title="Up and running in a few minutes." lead="One command installs the console and an agent on the same server. Add more servers later with a one-time secret from the console, or keep the console on its own machine." />
+      <div className="grid min-w-0 gap-3">
+        <CodeCard label="Install" files={INSTALL} />
+        <p className="text-muted-foreground text-sm">Linux on x86_64 or arm64. Installs Docker if needed; run it again to upgrade. <a className="text-foreground underline decoration-white/30 underline-offset-4 hover:decoration-white" href={`${DOCS}/installation.md`} {...ext}>All options</a></p>
+      </div>
+    </Wrap>
+  );
+}
+
 function Security() {
   const points: [LucideIcon, string, string][] = [
     [RadioTowerIcon, "No inbound ports", "Agents call the console; nothing new listens on your servers."],
@@ -337,34 +332,34 @@ function Security() {
     [EyeIcon, "Public agent source", "Read exactly what runs on your machines."],
   ];
   return (
-    <Wrap id="security" className="grid gap-10 border-t py-20">
-      <Heading kicker="Security" title="Built for servers you care about." />
-      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {points.map(([Icon, t, d], i) => (
-          <li key={t} className="grid gap-1 rounded-lg border p-4 text-sm">
-            <span className="mb-1 flex items-center justify-between"><Icon className="text-primary size-5" /><span className="text-muted-foreground text-xs tabular-nums">{i + 1}</span></span>
+    <Wrap id="security" label="security-title" className="grid gap-12 border-t border-white/6 py-24 md:py-32">
+      <Heading id="security-title" title="Built for servers you care about." />
+      <ul className="grid border-t border-white/8 sm:grid-cols-2 lg:grid-cols-3">
+        {points.map(([Icon, t, d]) => (
+          <li key={t} className="grid content-start gap-2 border-b border-white/8 py-7 sm:pr-8">
+            <Icon aria-hidden="true" className="text-link mb-1 size-5" />
             <b className="font-medium">{t}</b>
-            <span className="text-muted-foreground">{d}</span>
+            <span className="text-muted-foreground text-[15px]">{d}</span>
           </li>
         ))}
-      </ol>
+      </ul>
     </Wrap>
   );
 }
 
 function Pricing() {
   return (
-    <Wrap id="pricing" className="grid items-center gap-10 border-t py-20 lg:grid-cols-[1fr_1.2fr]">
-      <Heading kicker="Pricing" title="Free, on your own servers." lead="No paid tier and no limits. Run it for yourself or your business." />
+    <Wrap id="pricing" label="pricing-title" className="grid items-center gap-12 border-t border-white/6 py-24 md:py-32 lg:grid-cols-[1fr_1.2fr]">
+      <Heading id="pricing-title" title="Free, on your own servers." lead="No paid tier and no limits. Run it for yourself or your business." />
       <Card className="grid gap-6 p-6 sm:p-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <p className="text-5xl font-semibold tracking-tight">€0<span className="text-muted-foreground ml-2 text-sm font-normal tracking-normal">forever</span></p>
-          <Button href="#install">Install Kitebind<ArrowRightIcon /></Button>
+          <Button href="#install" size="lg">Install Kitebind<ArrowRightIcon /></Button>
         </div>
-        <ul className="grid gap-3 text-sm sm:grid-cols-2">
+        <ul className="grid gap-3 text-[15px] sm:grid-cols-2">
           {["Personal and business use", "Unlimited servers and apps", "Unlimited team members", "Every feature included"].map((t) => <li key={t} className="flex items-center gap-2.5"><CheckIcon className="text-success size-4" />{t}</li>)}
         </ul>
-        <p className="text-muted-foreground border-t pt-5 text-sm">Source-available under the Kitebind License. Not for military use, and not to be sold as a hosted service.</p>
+        <p className="text-muted-foreground border-t border-white/8 pt-5 text-sm">Source-available under the Kitebind License. Not for military use, and not to be sold as a hosted service.</p>
       </Card>
     </Wrap>
   );
@@ -372,8 +367,8 @@ function Pricing() {
 
 function Closing() {
   return (
-    <Wrap className="pb-20">
-      <div className="relative isolate overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#86aef0_0%,#5d86e0_55%,#2450d8_100%)] px-6 py-20 text-center text-[#081030]">
+    <Wrap className="pb-24">
+      <div className="relative isolate overflow-hidden rounded-3xl bg-[linear-gradient(180deg,#86aef0_0%,#5d86e0_55%,#2450d8_100%)] px-6 py-20 text-center text-[#081030]">
         <Kite className="pointer-events-none absolute top-10 right-[8%] h-24 rotate-12 max-sm:hidden" />
         <svg aria-hidden="true" viewBox="0 0 400 120" className="pointer-events-none absolute top-[48%] right-[6%] w-72 text-white/50 max-sm:hidden"><path d="M0 115 C 120 105, 220 70, 340 0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 6" /></svg>
         <h2 className="relative mx-auto max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">Your servers, finally in one place.</h2>
@@ -389,22 +384,22 @@ function Closing() {
 
 function Footer() {
   const cols: [string, [string, string][]][] = [
-    ["Product", [["#features", "Features"], ["#servers", "Servers"], ["#templates", "Templates"], ["#install", "Install"]]],
+    ["Product", [["#templates", "Templates"], ["#servers", "Servers"], ["#security", "Security"], ["#install", "Install"]]],
     ["Docs", [[DOCS, "Documentation"], [`${DOCS}/installation.md`, "Installation"], [`${DOCS}/apps-and-templates.md`, "Apps and templates"], [`${DOCS}/agent.md`, "The kite agent"]]],
     ["Source", [[`${GITHUB}/server`, "Server and console"], [`${GITHUB}/agent`, "Agent"], [`${GITHUB}/templates`, "Templates"], [`${GITHUB}/installer`, "Installer"]]],
   ];
   return (
-    <footer className="border-t">
+    <footer className="border-t border-white/6">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)] md:px-8">
         <div className="grid content-start gap-4"><Brand /><p className="text-muted-foreground max-w-xs text-sm">The self-hosted Docker manager with a firewall built in.</p></div>
         {cols.map(([title, links]) => (
           <nav key={title} aria-label={title}>
             <p className="mb-3 text-sm font-medium">{title}</p>
-            <ul className="text-muted-foreground grid gap-2 text-sm">{links.map(([h, t]) => <li key={t}><a className="hover:text-foreground" href={h} {...linkProps(h)}>{t}</a></li>)}</ul>
+            <ul className="text-muted-foreground grid gap-2 text-sm">{links.map(([h, t]) => <li key={t}><a className="hover:text-foreground transition-colors" href={h} {...linkProps(h)}>{t}</a></li>)}</ul>
           </nav>
         ))}
       </div>
-      <p className="text-muted-foreground mx-auto max-w-6xl border-t px-4 py-6 text-xs md:px-8">© 2026 Elias Lindholm · Kitebind License 1.0</p>
+      <p className="text-muted-foreground mx-auto max-w-6xl border-t border-white/6 px-4 py-6 text-xs md:px-8">© 2026 Elias Lindholm · Kitebind License 1.0</p>
     </footer>
   );
 }
