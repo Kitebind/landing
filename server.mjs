@@ -1,4 +1,4 @@
-// The landing page's Node.js server. It renders the React page on every request (dist/server, built from
+// The landing page's Node.js server. It renders the React pages (the landing page and the docs) on every request (dist/server, built from
 // src/server.tsx) and serves the client bundle (dist/client) that hydrates it. No dependencies beyond Node.
 // Start: npm run build && npm start. PORT sets the port (Render sets it), default 3000.
 import fs from "node:fs";
@@ -60,16 +60,21 @@ function send(req, res, status, type, body, extra = {}) {
   res.end(req.method === "HEAD" ? undefined : out);
 }
 
-const page = () => Buffer.from(document({ head, body: render(), scripts }));
+/** The page for a path: the landing page, a docs page, or the "not found" page with status 404. */
+function page(url) {
+  const { html, status, title, description } = render(url);
+  return { status, body: Buffer.from(document({ head, body: html, scripts, title, description })) };
+}
 
 const server = http.createServer((req, res) => {
   if (req.method !== "GET" && req.method !== "HEAD") return send(req, res, 405, "text/plain; charset=utf-8", Buffer.from("Method not allowed"), { cache: "no-store" });
   const url = (req.url || "/").split("?")[0];
-  if (url === "/" || url === "/index.html") return send(req, res, 200, "text/html; charset=utf-8", page());
   if (url === "/healthz") return send(req, res, 200, "text/plain; charset=utf-8", Buffer.from("ok"), { cache: "no-store" });
   const f = files.get(url);
   if (f) return send(req, res, 200, f.type, f.body, { gz: f.gz, cache: f.immutable ? "public, max-age=31536000, immutable" : "public, max-age=3600" });
-  send(req, res, 404, "text/plain; charset=utf-8", Buffer.from("Not found"), { cache: "no-store" });
+  if (url.startsWith("/assets/")) return send(req, res, 404, "text/plain; charset=utf-8", Buffer.from("Not found"), { cache: "no-store" });
+  const p = page(url);
+  send(req, res, p.status, "text/html; charset=utf-8", p.body, p.status === 200 ? {} : { cache: "no-store" });
 });
 
 const port = Number(process.env.PORT) || 3000;

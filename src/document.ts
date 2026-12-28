@@ -5,16 +5,19 @@ export const SITE = {
     "Deploy apps from 850+ templates, see every container on every server, route domains with HTTPS, and keep bots out. Self-hosted, with one agent per server.",
 };
 
-export function document({ head, body, scripts }: { head: string; body: string; scripts: string }) {
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+export function document({ head, body, scripts, title = SITE.title, description = SITE.description }: { head: string; body: string; scripts: string; title?: string; description?: string }) {
+  title = esc(title); description = esc(description);
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${SITE.title}</title>
-<meta name="description" content="${SITE.description}">
-<meta property="og:title" content="${SITE.title}">
-<meta property="og:description" content="${SITE.description}">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#07080c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

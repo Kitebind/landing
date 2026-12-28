@@ -152,6 +152,9 @@ No tracking tighter than -0.04em. No gradient text. No kickers above headings.
     added to the query is found as SQL injection and would be blocked. On phones: a path instead of a full address.
   - Shared parts in `console-parts.tsx`: the sidebar (the console's real groups and icons), the breadcrumb bar, the
     message box.
+- **Docs** (`src/docs/`): the Markdown files in `docs/` at `/docs`, rendered to React by `markdown.tsx` (no HTML
+  strings, so the CSP holds). A short band of the night sky behind the title, the guides on the left, "On this page" on
+  the right from 1280 px, code in the same boxes as the landing page with a Copy button, previous and next at the foot.
 - **Sky panel**: the closing call to action, the user's favourite part of the old page. Keep it.
 
 **The Real Console Rule.** A scene shows only screens, words, buttons and states that exist in `server/web`. Simplify

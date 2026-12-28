@@ -1,5 +1,9 @@
 import { renderToString } from "react-dom/server";
-import { Page } from "./page";
+import { route } from "./app";
 
-export const render = () => renderToString(<Page />);
+/** The page for a path, rendered to HTML, with its status, title and description. */
+export function render(path: string) {
+  const { node, ...meta } = route(path);
+  return { ...meta, html: renderToString(node) };
+}
 export { document } from "./document";

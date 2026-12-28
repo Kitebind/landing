@@ -4,9 +4,11 @@
 > issues and pull requests are welcome and are applied upstream.
 
 - **[`docs/`](docs/README.md)**: the documentation for Kitebind, the self-hosted Docker manager with a firewall built in.
-- **The landing page**: one React page (`src/page.tsx`) served by a small Node.js server (`server.mjs`) that renders it
-  on each request and sends the client bundle that hydrates it. There are no HTML files in the source:
-  `src/document.ts` is the document around the page.
+  The site shows it at `/docs`, one page per file; the "Guides" list in `docs/README.md` sets the order of the sidebar.
+- **The site**: React pages served by a small Node.js server (`server.mjs`) that renders them on each request and sends
+  the client bundle that hydrates them. `src/app.tsx` maps paths to pages: the landing page (`src/page.tsx`) at `/` and
+  the docs (`src/docs/`) under `/docs`. There are no HTML files in the source: `src/document.ts` is the document around
+  each page.
 
 ## Work on it
 

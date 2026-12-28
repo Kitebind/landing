@@ -2,16 +2,11 @@ import { KitebindHero } from "./stageshow/KitebindHero";
 import { FirewallDemo } from "./stageshow/FirewallDemo";
 import { AddServerDemo } from "./stageshow/AddServerDemo";
 import { useState } from "react";
+import { BUTTON, Button, cn, DOCS, Footer, Kite, Nav, tokens, useCopy } from "./site";
 import {
-  ArrowRightIcon, ArrowUpRightIcon, CheckIcon, CopyIcon, EyeIcon, KeyRoundIcon, ListChecksIcon,
+  ArrowRightIcon, CheckIcon, CopyIcon, EyeIcon, KeyRoundIcon, ListChecksIcon,
   LockIcon, type LucideIcon, RadioTowerIcon, TrashIcon,
 } from "lucide-react";
-
-const GITHUB = "https://github.com/Kitebind";
-const DOCS = "https://github.com/Kitebind/landing/tree/main/docs";
-const ext = { target: "_blank", rel: "noreferrer" } as const;
-const linkProps = (href: string) => (href.startsWith("http") ? ext : {});
-const cn = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
 
 const INSTALL = {
   "All-in-one": `curl -fsSLo kitebind-install https://github.com/Kitebind/installer/releases/latest/download/kitebind-install-$(uname -m)-linux
@@ -45,29 +40,6 @@ export function Page() {
 
 /* ------------------------------------------------------------------ parts */
 
-const Kite = ({ className }: { className?: string }) => (
-  <svg aria-hidden="true" viewBox="0 0 22 30" className={className}><path d="M11 0 22 11H0Z" fill="#ffc933" /><path d="M0 11H11V30Z" fill="#fff" /><path d="M22 11H11V30Z" fill="#fff" opacity=".7" /></svg>
-);
-
-const Brand = () => (
-  <a href="/" className="flex items-center gap-2.5 text-[17px] font-semibold tracking-tight">
-    <Kite className="h-6" />Kitebind
-  </a>
-);
-
-const BUTTON = {
-  default: "bg-white text-[#07080c] hover:bg-white/85",
-  outline: "border border-white/15 text-foreground hover:bg-white/6",
-  ghost: "text-muted-foreground hover:text-foreground hover:bg-white/6",
-};
-function Button({ href, children, variant = "default", size = "default" }: { href: string; children: React.ReactNode; variant?: keyof typeof BUTTON; size?: "default" | "lg" }) {
-  return (
-    <a href={href} {...linkProps(href)} className={cn("inline-flex shrink-0 items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors [&_svg]:size-4", size === "lg" ? "h-11 px-5" : "h-9 px-4", BUTTON[variant])}>
-      {children}
-    </a>
-  );
-}
-
 type Tone = "go" | "stop" | "look" | "";
 const TINT: Record<Tone, string> = {
   go: "bg-success/12 text-success", stop: "bg-destructive/12 text-destructive", look: "bg-warning/14 text-warning", "": "bg-white/6 text-muted-foreground",
@@ -95,12 +67,6 @@ const Wrap = ({ id, className, children, label }: { id?: string; className?: str
   <section id={id} aria-labelledby={label} className={cn("mx-auto w-full max-w-6xl scroll-mt-20 px-4 md:px-8", className)}>{children}</section>
 );
 
-function useCopy() {
-  const [copied, setCopied] = useState(false);
-  const copy = (text: string) => navigator.clipboard?.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1600); });
-  return [copied, copy] as const;
-}
-
 /** Code with line numbers, as in the console's command boxes. */
 function Code({ text }: { text: string }) {
   return (
@@ -113,25 +79,6 @@ function Code({ text }: { text: string }) {
       ))}
     </ol>
   );
-}
-
-function tokens(line: string): React.ReactNode {
-  if (/^\s*(#|\/\/)/.test(line)) return <span className="text-muted-foreground">{line}</span>;
-  const out: React.ReactNode[] = [];
-  const re = /("[^"]*"|\$\{[^}]+\}|https?:\/\/[^\s"]+|\[\[?[\w.]+\]\]?|^\s*[\w.-]+(?=\s*(?:=\s|:))|^(?:sudo|curl|chmod)\b|(?<=sudo )\S+|\s--?[\w-]+)/g;
-  let last = 0, k = 0;
-  for (let m = re.exec(line); m; m = re.exec(line)) {
-    if (m.index > last) out.push(line.slice(last, m.index));
-    const t = m[0];
-    const cls = t.startsWith('"') || t.startsWith("http") ? "text-success"
-      : t.startsWith("${") ? "text-warning"
-      : t.startsWith("[") || /^(sudo|curl|chmod|\.\/kitebind-install)$/.test(t.trim()) ? "text-link"
-      : t.trim().startsWith("-") ? "text-muted-foreground" : "";
-    out.push(<span key={k++} className={cls}>{t}</span>);
-    last = m.index + t.length;
-  }
-  if (last < line.length) out.push(line.slice(last));
-  return out.length ? out : " ";
 }
 
 /** A card with tabs and a copy button. */
@@ -176,24 +123,6 @@ function InstallLine() {
 }
 
 /* ------------------------------------------------------------------ sections */
-
-function Nav() {
-  const links: [string, string][] = [["#templates", "Templates"], ["#servers", "Servers"], ["#security", "Security"], ["#pricing", "Pricing"], [DOCS, "Docs"]];
-  return (
-    <header className="sticky top-0 z-40 border-b border-white/6 bg-[#07080c]/75 backdrop-blur-md">
-      <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 md:px-8">
-        <Brand />
-        <ul className="text-muted-foreground hidden items-center gap-7 text-sm md:flex">
-          {links.map(([h, t]) => <li key={t}><a className="hover:text-foreground transition-colors" href={h} {...linkProps(h)}>{t}</a></li>)}
-        </ul>
-        <div className="flex items-center gap-1.5">
-          <span className="max-sm:hidden"><Button href={GITHUB} variant="ghost">GitHub</Button></span>
-          <Button href="#install">Install</Button>
-        </div>
-      </nav>
-    </header>
-  );
-}
 
 function Hero() {
   return (
@@ -316,7 +245,7 @@ function Install() {
       <Heading id="install-title" title="Up and running in a few minutes." lead="One command installs the console and an agent on the same server. Add more servers later with a one-time secret from the console, or keep the console on its own machine." />
       <div className="grid min-w-0 gap-3">
         <CodeCard label="Install" files={INSTALL} />
-        <p className="text-muted-foreground text-sm">Linux on x86_64 or arm64. Installs Docker if needed; run it again to upgrade. <a className="text-foreground underline decoration-white/30 underline-offset-4 hover:decoration-white" href={`${DOCS}/installation.md`} {...ext}>All options</a></p>
+        <p className="text-muted-foreground text-sm">Linux on x86_64 or arm64. Installs Docker if needed; run it again to upgrade. <a className="text-foreground underline decoration-white/30 underline-offset-4 hover:decoration-white" href={`${DOCS}/installation`}>All options</a></p>
       </div>
     </Wrap>
   );
@@ -375,31 +304,10 @@ function Closing() {
         <p className="relative mx-auto mt-4 max-w-lg text-lg text-[#0d1a45]/80">Install the console in a few minutes, then add servers one command at a time.</p>
         <div className="relative mt-8 flex flex-wrap justify-center gap-3">
           <a href="#install" className="inline-flex h-11 items-center gap-2 rounded-full bg-[#081030] px-6 text-sm font-medium text-white hover:bg-[#081030]/90">Install Kitebind<ArrowRightIcon className="size-4" /></a>
-          <a href={DOCS} {...ext} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#081030]/25 px-6 text-sm font-medium hover:bg-white/20">Read the docs<ArrowUpRightIcon className="size-4" /></a>
+          <a href={DOCS} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#081030]/25 px-6 text-sm font-medium hover:bg-white/20">Read the docs<ArrowRightIcon className="size-4" /></a>
         </div>
       </div>
     </Wrap>
   );
 }
 
-function Footer() {
-  const cols: [string, [string, string][]][] = [
-    ["Product", [["#templates", "Templates"], ["#servers", "Servers"], ["#security", "Security"], ["#install", "Install"]]],
-    ["Docs", [[DOCS, "Documentation"], [`${DOCS}/installation.md`, "Installation"], [`${DOCS}/apps-and-templates.md`, "Apps and templates"], [`${DOCS}/agent.md`, "The kite agent"]]],
-    ["Source", [[`${GITHUB}/server`, "Server and console"], [`${GITHUB}/agent`, "Agent"], [`${GITHUB}/templates`, "Templates"], [`${GITHUB}/installer`, "Installer"]]],
-  ];
-  return (
-    <footer className="border-t border-white/6">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)] md:px-8">
-        <div className="grid content-start gap-4"><Brand /><p className="text-muted-foreground max-w-xs text-sm">The self-hosted Docker manager with a firewall built in.</p></div>
-        {cols.map(([title, links]) => (
-          <nav key={title} aria-label={title}>
-            <p className="mb-3 text-sm font-medium">{title}</p>
-            <ul className="text-muted-foreground grid gap-2 text-sm">{links.map(([h, t]) => <li key={t}><a className="hover:text-foreground transition-colors" href={h} {...linkProps(h)}>{t}</a></li>)}</ul>
-          </nav>
-        ))}
-      </div>
-      <p className="text-muted-foreground mx-auto max-w-6xl border-t border-white/6 px-4 py-6 text-xs md:px-8">© 2026 Elias Lindholm · Kitebind License 1.0</p>
-    </footer>
-  );
-}
