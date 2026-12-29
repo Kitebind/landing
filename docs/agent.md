@@ -44,3 +44,11 @@ Over plain HTTP it only talks to this machine or a private address, never across
 | `/var/lib/kitebind/proxy/` | The `kite-proxy` Caddyfile and extra sites |
 | `/root/.kitebind/` | Settings and the agent key |
 | `/etc/kitebind/bundle-pubkey.pem` | The console's pinned public key |
+
+## Container runtime
+
+An app runs on Docker's default runtime (runc) unless it is set to [Drift](https://github.com/Kitebind/drift) in the
+console. kite then sets `runtime: drift` on every service of the app, in the override file next to its compose file,
+after checking that Docker on this server lists Drift (`docker info`). If it doesn't, the deploy stops with a message
+and the app's running containers are left alone. kite never installs a runtime itself: `kitebind-install drift` adds
+Drift to Docker (see [Container runtime](/docs/apps-and-templates#container-runtime)).

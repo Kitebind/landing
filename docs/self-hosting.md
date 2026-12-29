@@ -37,4 +37,5 @@ Apps keep their data in Docker volumes on their own servers; back those up as yo
 ## Update
 
 Run the installer again, or `docker compose pull && docker compose up -d` in `/opt/kitebind`. Database changes apply
-by themselves when the console starts.
+by themselves when the console starts. Then update the agents: see [Upgrade](/docs/installation#upgrade), which also
+covers moving from 0.1.0, where the faster runtime was youki, to Drift.

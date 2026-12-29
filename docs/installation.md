@@ -74,8 +74,24 @@ Add `--drift` to an `aio` or `agent` install to also add Drift, Kitebind's faste
 
 ## Upgrade
 
-Run the installer again. It keeps your settings and the agent's key, pulls the newest console image and restarts
-the services.
+Download the installer again (the commands above always fetch the newest) and run it the way you first did. It keeps
+your settings and the agent's key, pulls the newest console image and restarts the services. Upgrade the console's
+server first, then each agent's server.
+
+### From 0.1.0: youki is now Drift
+
+Kitebind 0.1.0 offered youki as the faster container runtime. From 0.2.0 that is [Drift](https://github.com/Kitebind/drift),
+Kitebind's own runtime based on youki. When the console updates, apps you had set to youki are set to Drift. On each
+server where you added youki, add Drift with the new installer:
+
+```bash
+sudo ./kitebind-install drift
+```
+
+Until a server has Drift, its apps that were on youki keep their running containers but can't be redeployed, and the
+app's **Runtime** tab shows this command. youki itself stays installed and listed in Docker's runtimes, which does no
+harm. To remove it, delete its entry under `runtimes` in `/etc/docker/daemon.json`, run `sudo systemctl reload docker`,
+and delete `/usr/local/bin/youki`.
 
 ## What gets installed where
 
