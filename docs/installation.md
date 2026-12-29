@@ -19,11 +19,27 @@ and creates the first admin account.
 
 ## Give the console a domain
 
+Have a domain or subdomain ready, such as `kitebind.example.com`. On a first install the installer asks for it and
+walks you through the rest:
+
+1. It shows the DNS record to create: an `A` record with the server's public address, and `AAAA` if it has IPv6. On a
+   home network it also tells you which ports to forward on your router (TCP 80 and 443).
+2. It opens ports 80 and 443 in the server's firewall (ufw or firewalld), after asking. Open them in your cloud
+   provider's firewall too, if it has one.
+3. It waits until the domain points at the server.
+4. Once the console runs, Caddy gets a certificate from Let's Encrypt and renews it by itself. The installer checks
+   that `https://kitebind.example.com` works before it finishes.
+
+To give the domain up front:
+
 ```bash
 sudo ./kitebind-install aio --domain kitebind.example.com
 ```
 
-Point the domain's DNS at the server and open ports 80 and 443 first; the certificate is issued automatically.
+On Cloudflare, set the record to "DNS only" (grey cloud) until the certificate is issued. The installer finds the
+server's public address and checks the record with Cloudflare's public services; `--public-ip ADDRESS` gives the
+address yourself.
+
 Without a domain the console is on `http://<server-ip>:8080`. Use a domain for anything reachable from the internet:
 without one, passwords travel unencrypted.
 

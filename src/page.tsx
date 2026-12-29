@@ -11,7 +11,7 @@ import {
 const INSTALL = {
   "All-in-one": `curl -fsSLo kitebind-install https://github.com/Kitebind/installer/releases/latest/download/kitebind-install-$(uname -m)-linux
 chmod +x kitebind-install
-sudo ./kitebind-install aio --domain kitebind.example.com`,
+sudo ./kitebind-install aio`,
   "Add a server": `# copied from Console → Agents → Install an agent
 sudo ./kitebind-install agent --url https://kitebind.example.com --secret kbe_…`,
 };
@@ -248,7 +248,7 @@ function Install() {
           <BookOpenIcon aria-hidden="true" className="text-kite mt-0.5 size-5 shrink-0" />
           <div className="grid gap-1.5 text-sm">
             <p className="text-foreground font-medium">Read the installation guide first.</p>
-            <p className="text-muted-foreground text-pretty">Point a domain at the server and open ports 80 and 443 before you run this: without a domain, passwords travel unencrypted. The guide also covers the console on its own server and adding more servers.</p>
+            <p className="text-muted-foreground text-pretty">Have a domain ready, such as kitebind.example.com: the installer shows the DNS record to create, opens ports 80 and 443 and gets the HTTPS certificate. The guide also covers the console on its own server and adding more servers.</p>
             <a href={`${DOCS}/installation`} className="text-kite inline-flex w-fit items-center gap-1.5 font-medium underline decoration-[#ffc933]/40 underline-offset-4 hover:decoration-[#ffc933]">Read the installation guide<ArrowRightIcon className="size-4" /></a>
           </div>
         </aside>
