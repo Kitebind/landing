@@ -4,7 +4,7 @@ import { AddServerDemo } from "./stageshow/AddServerDemo";
 import { useState } from "react";
 import { BUTTON, Button, cn, DOCS, Footer, Kite, Nav, tokens, useCopy } from "./site";
 import {
-  ArrowRightIcon, CheckIcon, CopyIcon, EyeIcon, KeyRoundIcon, ListChecksIcon,
+  ArrowRightIcon, BookOpenIcon, CheckIcon, CopyIcon, EyeIcon, KeyRoundIcon, ListChecksIcon,
   LockIcon, type LucideIcon, RadioTowerIcon, TrashIcon,
 } from "lucide-react";
 
@@ -244,6 +244,14 @@ function Install() {
     <Wrap id="install" label="install-title" className="grid items-center gap-12 border-t border-white/6 py-24 md:py-32 lg:grid-cols-[1fr_1.3fr]">
       <Heading id="install-title" title="Up and running in a few minutes." lead="One command installs the console and an agent on the same server. Add more servers later with a one-time secret from the console, or keep the console on its own machine." />
       <div className="grid min-w-0 gap-3">
+        <aside aria-label="Before you install" className="border-kite/25 bg-kite/[0.06] flex gap-3 rounded-xl border p-4">
+          <BookOpenIcon aria-hidden="true" className="text-kite mt-0.5 size-5 shrink-0" />
+          <div className="grid gap-1.5 text-sm">
+            <p className="text-foreground font-medium">Read the installation guide first.</p>
+            <p className="text-muted-foreground text-pretty">Point a domain at the server and open ports 80 and 443 before you run this: without a domain, passwords travel unencrypted. The guide also covers the console on its own server and adding more servers.</p>
+            <a href={`${DOCS}/installation`} className="text-kite inline-flex w-fit items-center gap-1.5 font-medium underline decoration-[#ffc933]/40 underline-offset-4 hover:decoration-[#ffc933]">Read the installation guide<ArrowRightIcon className="size-4" /></a>
+          </div>
+        </aside>
         <CodeCard label="Install" files={INSTALL} />
         <p className="text-muted-foreground text-sm">Linux on x86_64 or arm64. Installs Docker if needed; run it again to upgrade. <a className="text-foreground underline decoration-white/30 underline-offset-4 hover:decoration-white" href={`${DOCS}/installation`}>All options</a></p>
       </div>
