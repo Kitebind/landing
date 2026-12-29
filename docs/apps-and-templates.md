@@ -75,25 +75,27 @@ which often hold passwords.
 ## Container runtime
 
 Apps run on Docker's default runtime, runc, which works with every image and compose setting. A server can also have
-[youki](https://github.com/youki-dev/youki), a runtime written in Rust that starts containers faster and uses a little
-less memory. On a test server, a container started and stopped through Docker took about 290 ms on youki against
-325 ms on runc; most of that time is Docker's own work, so expect starts to be somewhat faster, not several times.
+[Drift](https://github.com/Kitebind/drift), Kitebind's container runtime in Rust, based on youki, which starts
+containers faster and uses a little less memory. On a test server, a container started and stopped through Docker
+took about 210 ms on Drift against 230 ms on runc; most of that time is Docker's own work, so expect starts to be
+somewhat faster, not several times.
 
-1. Add youki to the server: the installer asks during an all-in-one or agent install, or run it later on the server:
+1. Add Drift to the server: the installer asks during an all-in-one or agent install, or run it later on the server:
 
    ```bash
-   sudo ./kitebind-install youki
+   sudo ./kitebind-install drift
    ```
 
-   It installs youki 0.9.0 (checked against a checksum built into the installer), adds it to Docker's runtimes in
+   It installs Drift (checked against a checksum built into the installer), adds it to Docker's runtimes in
    `/etc/docker/daemon.json` without changing the default or anything else in the file, reloads Docker (running
-   containers keep running) and starts a test container on it. If the test fails, it takes youki out again.
-2. In the console, open the app → **Runtime** → **youki** → **Save and redeploy**. The app's containers are recreated on
-   youki; volumes and data stay. When deploying from a template, the choice shows up once the server has youki.
+   containers keep running) and starts a test container on it. If the test fails, it takes Drift out again.
+2. In the console, open the app → **Runtime** → **Drift** → **Save and redeploy**. The app's containers are recreated on
+   Drift; volumes and data stay. When deploying from a template, the choice shows up once the server has Drift.
 
-Some setups may not work on youki yet. If an app doesn't start, switch it back to **Docker's default** the same way.
-A server that doesn't have youki can't run apps set to it: the console says so, and the server leaves the app's
-containers as they were and reports why.
+Some setups may not work on Drift yet. If an app doesn't start, switch it back to **Docker's default** the same way.
+A server that doesn't have Drift can't run apps set to it: the console says so, and the server leaves the app's
+containers as they were and reports why. Apps set to youki in Kitebind 0.1.0 now run on Drift: add it with the command
+above.
 
 ## On the server
 
