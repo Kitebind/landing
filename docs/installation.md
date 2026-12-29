@@ -69,6 +69,9 @@ sudo ./kitebind-install agent --yes --url https://kitebind.example.com --secret 
 `kitebind-install --help` lists every option. For servers without internet access, set `KITEBIND_RELEASES` to your own
 copy of the release files.
 
+Add `--youki` to an `aio` or `agent` install to also add youki, a faster container runtime, next to Docker's default
+(asked when there is a terminal). See [Container runtime](/docs/apps-and-templates#container-runtime).
+
 ## Upgrade
 
 Run the installer again. It keeps your settings and the agent's key, pulls the newest console image and restarts
@@ -80,6 +83,7 @@ the services.
 | --- | --- |
 | `/opt/kitebind/` | The console: `docker-compose.yml`, `.env` (settings, database password), `Caddyfile` |
 | `/usr/local/bin/kite` | The agent |
+| `/usr/local/bin/youki` | The youki container runtime, if you added it (listed under `runtimes` in `/etc/docker/daemon.json`) |
 | `/root/.kitebind/` | The agent's settings and key |
 | `/etc/kitebind/bundle-pubkey.pem` | Your console's public key, pinned by the agent |
 | `/var/lib/kitebind/` | Apps deployed by the agent, and its proxy configuration |

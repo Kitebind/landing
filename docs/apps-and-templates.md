@@ -61,8 +61,8 @@ Dokploy's catalog and its pull request previews give each template as a **Base64
 
 ## Change an app
 
-Open an app under **Apps**. Its tabs show the status of each service, its domains, environment, compose file and
-files. **Save and redeploy** applies changes. Other actions:
+Open an app under **Apps**. Its tabs show the status of each service, its domains, environment, compose file, files
+and container runtime. **Save and redeploy** applies changes. Other actions:
 
 - **Logs**: the latest output of every service.
 - **Restart**, **Stop**, **Start**.
@@ -72,6 +72,29 @@ files. **Save and redeploy** applies changes. Other actions:
 Only owners and admins of a workspace change apps. Members see them, but not their environment, compose file or files,
 which often hold passwords.
 
+## Container runtime
+
+Apps run on Docker's default runtime, runc, which works with every image and compose setting. A server can also have
+[youki](https://github.com/youki-dev/youki), a runtime written in Rust that starts containers faster and uses a little
+less memory. On a test server, a container started and stopped through Docker took about 290 ms on youki against
+325 ms on runc; most of that time is Docker's own work, so expect starts to be somewhat faster, not several times.
+
+1. Add youki to the server: the installer asks during an all-in-one or agent install, or run it later on the server:
+
+   ```bash
+   sudo ./kitebind-install youki
+   ```
+
+   It installs youki 0.9.0 (checked against a checksum built into the installer), adds it to Docker's runtimes in
+   `/etc/docker/daemon.json` without changing the default or anything else in the file, reloads Docker (running
+   containers keep running) and starts a test container on it. If the test fails, it takes youki out again.
+2. In the console, open the app → **Runtime** → **youki** → **Save and redeploy**. The app's containers are recreated on
+   youki; volumes and data stay. When deploying from a template, the choice shows up once the server has youki.
+
+Some setups may not work on youki yet. If an app doesn't start, switch it back to **Docker's default** the same way.
+A server that doesn't have youki can't run apps set to it: the console says so, and the server leaves the app's
+containers as they were and reports why.
+
 ## On the server
 
 Each app is a Compose project named `kb-<app>` in `/var/lib/kitebind/apps/<app>/`:
@@ -79,7 +102,7 @@ Each app is a Compose project named `kb-<app>` in `/var/lib/kitebind/apps/<app>/
 ```
 code/docker-compose.yml          the compose file
 code/.env                        the environment
-code/docker-compose.kitebind.json  added by kite: publishes routed services on 127.0.0.1
+code/docker-compose.kitebind.json  added by kite: publishes routed services on 127.0.0.1, and sets the runtime
 files/                           mounted files
 ```
 
